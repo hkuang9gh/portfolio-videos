@@ -57,7 +57,7 @@
   var N = ST.length;
 
   var el = {
-    k: root.querySelector('.dx-k'), t: root.querySelector('.dx-t'), s: root.querySelector('.dx-s'),
+    t: root.querySelector('.dx-t'), s: root.querySelector('.dx-s'),
     l: root.querySelector('[data-dx="l"]'), r: root.querySelector('[data-dx="r"]'),
     lc: root.querySelector('[data-dx="lc"]'), rc: root.querySelector('[data-dx="rc"]'),
     a: root.querySelector('.dx-also'), left: root.querySelector('.dx-left')
@@ -72,7 +72,6 @@
   function render(n) {
     if (n === cur) return;
     cur = n;
-    el.k.innerHTML = '<b>0' + (n + 1) + '</b> / 0' + N;
     el.t.textContent = ST[n][0];
     el.s.textContent = ST[n][1];
     paint(el.l, FRAMES.trek[n], T[n], 'Trek View-leaning ride screen, step ' + (n + 1));
