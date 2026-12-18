@@ -1,14 +1,15 @@
 /* Marlin+ Exploration stepper.
    Drives #dx inside .decisions_section. Step = scroll progress through the section (same math as DecisionsSwap),
    so the section's own height sets the pacing. Screens render as schematic SVG until a frame URL is set in FRAMES.
-   To use real Figma frames: put one image URL per step in FRAMES.trek / FRAMES.venice (index 0..4), commit, and repoint the embed. */
+   To use real Figma frames: put one image URL per step in FRAMES.trek / FRAMES.venice (index 0..3), commit, and repoint the embed. */
 (function () {
   var root = document.getElementById('dx');
   if (!root) return;
   var sec = root.closest('.decisions_section');
   if (!sec) return;
 
-  var FRAMES = { trek: ['', '', '', '', ''], venice: ['', '', '', '', ''] };
+  var BASE = 'https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@COMMIT/marlin/exploration/';
+  var FRAMES = { trek: [1, 2, 3, 4].map(function (i) { return BASE + 'trek-r' + i + '.png'; }), venice: [1, 2, 3, 4].map(function (i) { return BASE + 'venice-r' + i + '.png'; }) };
 
   var gid = 0;
   function scr(o) {
@@ -36,22 +37,18 @@
     return s + '</svg>';
   }
 
-  var T = [{ badge: 'text' }, { banner: 1 }, { banner: 1, side: 1 }, { banner: 1, side: 1, cards: 'bento' }, { banner: 1, side: 1, cards: 'bento' }];
-  var V = [{ bg: 1, badge: 'small' }, { bg: 1, banner: 1 }, { bg: 1, banner: 1, rule: 1 }, { bg: 1, banner: 1, rule: 1, cards: 'bento' }, { bg: 1, banner: 1, rule: 1, cards: 'bento' }];
-  var TC = ['Trek-style color, hard to port', 'Long banner as the workaround', 'Sidebar adds the missing color', 'Bento cards behind the metrics', 'Bento cards <span class="dx-ch">✓ Chosen</span>'];
-  var VC = ['Big background, small badge', 'Small badge too small: long banner', 'Horizontal color, not vertical', 'Same bento cards', 'Same bento cards'];
+  var TC = ['Long banner, text speed unit', 'Speed icon and a thin edge of color', 'Metrics as stacked cards', 'Mirrored: cards left, speed right <span class="dx-ch">✓ Chosen</span>'];
+  var VC = ['Framed in the mode color, small badge', 'Long banner inside the frame', 'Metrics as stacked cards', 'Mirrored: cards left, speed right'];
   var ST = [
-    ['Two directions.', 'Trek View kept Trek’s color rules. Venice flooded the background with the mode color.'],
-    ['Make the mode obvious.', 'The small badge was too small to see, and Trek’s color treatment couldn’t be ported. Long banner on both.'],
-    ['Add a pop of color.', 'The long banner alone had no color. Sidebars on one side, horizontal color on the other.'],
-    ['Add contrast.', 'Stacked metrics blended in. A line, plain black, then bento cards.'],
-    ['Two finished options.', 'Both were ready. I leaned Trek View, presented, and the team agreed.']
+    ['Two directions.', 'Venice flooded the frame with the mode color and tucked a small badge inside. Trek View kept Trek’s color rules and used a long banner.'],
+    ['Make the mode obvious.', 'The small badge was too small to read, so Venice moved to the long banner too. Both gained a speed icon and a thin edge of color.'],
+    ['Add contrast.', 'Stacked metrics blended into the background. Both moved them onto bento cards.'],
+    ['Flip the layout.', 'Cards move left and speed moves right. Both were ready. I leaned Trek View, presented, and the team agreed.']
   ];
   var ALSO = [
     '',
-    'Banner between the square and the background: too small again',
-    'Sidebar on the bottom: looked weird · Mode inside the sidebar: its position moved per assist mode',
-    'A line between metrics: still flat',
+    'Banner between the square and the background: too small again · Sidebar on the bottom: looked weird · Mode inside the sidebar: its position moved per assist mode',
+    'A line between metrics: still flat · Plain black behind metrics: still blended in',
     ''
   ];
   var N = ST.length;
@@ -74,11 +71,11 @@
     cur = n;
     el.t.textContent = ST[n][0];
     el.s.textContent = ST[n][1];
-    paint(el.l, FRAMES.trek[n], T[n], 'Trek View-leaning ride screen, step ' + (n + 1));
-    paint(el.r, FRAMES.venice[n], V[n], 'Venice-leaning ride screen, step ' + (n + 1));
+    paint(el.l, FRAMES.trek[n], null, 'Trek View-leaning ride screen, step ' + (n + 1));
+    paint(el.r, FRAMES.venice[n], null, 'Venice-leaning ride screen, step ' + (n + 1));
     el.lc.innerHTML = TC[n];
     el.rc.innerHTML = VC[n];
-    el.r.classList.toggle('dx-dim', n === 4);
+    el.r.classList.toggle('dx-dim', n === N - 1);
     el.a.innerHTML = ALSO[n] ? '<b>Also tried</b>' + ALSO[n] : '';
     el.a.classList.toggle('dx-show', !!ALSO[n]);
     [el.left, el.l, el.r].forEach(restart);
