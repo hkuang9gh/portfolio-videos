@@ -3,12 +3,13 @@
    so the section's own height sets the pacing. Screens render as schematic SVG until a frame URL is set in FRAMES.
    To use real Figma frames: put one image URL per step in FRAMES.trek / FRAMES.venice (index 0..3), commit, and repoint the embed. */
 (function () {
+  var SRC = document.currentScript && document.currentScript.src || '';
   var root = document.getElementById('dx');
   if (!root) return;
   var sec = root.closest('.decisions_section');
   if (!sec) return;
 
-  var BASE = 'https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@COMMIT/marlin/exploration/';
+  var BASE = SRC.replace(/[^\/]*$/, '') + 'exploration/';
   var FRAMES = { trek: [1, 2, 3, 4].map(function (i) { return BASE + 'trek-r' + i + '.png'; }), venice: [1, 2, 3, 4].map(function (i) { return BASE + 'venice-r' + i + '.png'; }) };
 
   var gid = 0;
