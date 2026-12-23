@@ -1,5 +1,5 @@
-/* STEP 04 GRID, THEN HANDLEBAR (Marlin reel). Builds a 3x3 grid of nine screens inside .reel_sticky.
-   Visible only while reel step 04 is active (the 4th .reel_step has crossed the viewport center).
+/* STEP 05 GRID, THEN HANDLEBAR (Marlin reel). Builds a 3x3 grid of nine screens inside .reel_sticky.
+   Visible only while reel step 05 is active (the 5th .reel_step has crossed the viewport center).
    Idle: the handlebar (.reel_device) is hidden and the grid shows on the left stage.
    Hover, focus or tap a tile: the grid fades out, the handlebar fades back in and that screen shows on its display.
    Leave the grid area: the handlebar fades out and the grid returns. No autoplay.
@@ -9,7 +9,7 @@
   var g = document.querySelector('.reel_gallery'); if (!g || g.__s4) return; g.__s4 = 1;
   var stick = g.querySelector('.reel_sticky'), scr = g.querySelector('.reel_screen');
   var steps = [].slice.call(g.querySelectorAll('.reel_step'));
-  if (!stick || !scr || steps.length < 4) return;
+  if (!stick || !scr || steps.length < 5) return;
   var BASE = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, '') + 'screens/';
   var S = [
     ['eco-mode', 'Eco mode'], ['walk-assist', 'Walk assist'], ['passcode-incorrect', 'Incorrect passcode'],
@@ -68,7 +68,7 @@
   var q = 0;
   function frame(){
     q = 0; var vh = window.innerHeight || 1;
-    var a = steps[3].getBoundingClientRect().top < vh * 0.5;
+    var a = steps[4].getBoundingClientRect().top < vh * 0.5;
     if (a === !!on) return; on = a ? 1 : 0;
     w.classList.toggle('is-on', !!on); g.classList.toggle('s4-on', !!on);
     w.style.pointerEvents = on ? 'auto' : 'none';
