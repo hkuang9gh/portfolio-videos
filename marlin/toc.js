@@ -145,7 +145,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 (function(){
   var st=document.createElement('style');
   var p='html body.toc-on .whitelabel_inner>.whitelabel_row+';
-  st.textContent='@media (min-width:992px){'+p+'.w-embed,'+p+'.constraints_stage,'+p+'.whitelabel_figure{margin-top:calc(clamp(40px,2.5vw,48px) - min(6vw, calc(6 * var(--fit-t))))!important}}';
+  st.textContent='@media (min-width:992px){'+p+'.constraints_stage,'+p+'.whitelabel_figure{margin-top:calc(clamp(40px,2.5vw,48px) - min(6vw, calc(6 * var(--fit-t))))!important}}';
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1200);
 })();
