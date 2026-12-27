@@ -87,7 +87,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   +s+':not(.results_section){padding-top:'+G+'!important;padding-bottom:0!important}'
   +s+'.change_section{padding-bottom:'+G+'!important}'
   +s+' .whitelabel_inner,'+s+' .system_inner{row-gap:'+G+'!important}'
-  +s+' .change_group{margin-top:0!important;margin-bottom:0!important;padding-top:'+G+'!important}'
+  +s+' .change_group{margin-top:0!important;margin-bottom:0!important;padding-top:calc('+G+' * .6)!important;padding-bottom:calc('+G+' * .6)!important}'
+  +s+' .change_intro{margin-bottom:calc('+G+' * .6)!important}'
+  +s+' .change_group:last-child{padding-bottom:0!important}'
   +'.constraints_section .constraints_copy{row-gap:min(1.8vw, calc(1.8 * var(--fit-t)))!important}'
   +'}';
   document.head.appendChild(st);
