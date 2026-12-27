@@ -307,3 +307,30 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   }
   fit();[300,900,2100].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
 })();
+
+/* Findings cards: preview of type options B (top row) and D (bottom row), symbols as placeholders */
+(function(){
+  function run(){
+    var s=[].slice.call(document.querySelectorAll('.objectives_section.is-cards')).filter(function(x){return x.textContent.indexOf('Keep it simple.')>-1})[0];
+    if(!s||s.querySelector('.fx-d'))return;
+    var rows=[].slice.call(s.querySelectorAll('.objectives_row.is-card'));
+    rows.forEach(function(r){r.classList.add('fx-b')});
+    rows.forEach(function(r,i){var c=r.cloneNode(true);c.classList.remove('fx-b');c.classList.add('fx-d');if(!i)c.classList.add('fx-d1');c.removeAttribute('id');[c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(e){e.removeAttribute('data-w-id');e.style.removeProperty('opacity');e.style.removeProperty('transform')});s.appendChild(c)});
+    var css=document.createElement('style');
+    var B='.objectives_section .objectives_row.fx-b',D='.objectives_section .objectives_row.fx-d',A=B+','+D;
+    css.textContent=
+      A+'{padding:clamp(22px,1.67vw,32px)!important;justify-content:space-between!important;gap:40px!important;box-sizing:border-box}'+
+      '.fx-b .results_stat,.fx-d .results_stat{width:56px!important;height:56px!important;border:1px dashed #6a6a6a;border-radius:10px;flex:none;overflow:hidden}'+
+      '.fx-b .results_stat>*,.fx-d .results_stat>*{display:none!important}'+
+      B+' .results_card-body{gap:16px!important}'+
+      B+' .results_card-title{font-size:clamp(26px,2.14vw,41px)!important;line-height:1.1!important;letter-spacing:-.01em!important;font-weight:600!important;margin:0!important}'+
+      B+' .results_card-text{font-size:clamp(15px,.93vw,17.86px)!important;line-height:1.55!important;font-weight:400!important;color:#d4d4d4!important;margin:0!important}'+
+      D+' .results_card-body{gap:6px!important}'+
+      D+' .results_card-title,'+D+' .results_card-text{font-size:clamp(17px,1.167vw,22.4px)!important;line-height:1.4!important;letter-spacing:0!important;margin:0!important}'+
+      D+' .results_card-title{font-weight:600!important;color:#fff!important}'+
+      D+' .results_card-text{font-weight:400!important;color:#9a9a9a!important}'+
+      '@media(min-width:992px){'+B+'{min-height:340px}'+D+'{min-height:300px}.objectives_section .fx-d1{grid-column-start:1}'+D+'{margin-top:48px!important}}';
+    document.head.appendChild(css);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
