@@ -92,3 +92,19 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},600);
 })();
+/* vertical rhythm matched to the Loop page: one gap (6 type units, ~112px) */
+(function(){
+  var G='min(6vw, calc(6 * var(--fit-t)))';
+  var s='body.toc-on .toc-sec.toc-sec.toc-sec';
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:992px){'
+  +s+':not(.results_section){padding-top:'+G+'!important;padding-bottom:0!important}'
+  +s+'.change_section{padding-bottom:'+G+'!important}'
+  +s+' .whitelabel_inner,'+s+' .system_inner{row-gap:'+G+'!important}'
+  +'.whitelabel_section .whitelabel_split.whitelabel_split{gap:'+G+'!important}'
+  +s+' .change_group{margin-top:0!important;margin-bottom:0!important;padding-top:'+G+'!important}'
+  +'.constraints_section .constraints_copy{row-gap:min(1.8vw, calc(1.8 * var(--fit-t)))!important}'
+  +'}';
+  document.head.appendChild(st);
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},800);
+})();
