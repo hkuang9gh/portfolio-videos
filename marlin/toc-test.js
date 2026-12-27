@@ -51,7 +51,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   function run(){
     var side='max(3.96vw, calc((100% - var(--fit-w)) / 2))';
     var css='.toc_nav{display:none!important}@media (min-width:992px){'
-      +'body.toc-on .toc-sec,body .expand_section,body .nav.is-marlin,body .hero_layout{padding-left:'+side+'!important;padding-right:'+side+'!important}}';
+      +'body.toc-on .toc-sec,body .expand_section,body .nav.is-marlin,body .hero_layout,body .overview_component{padding-left:'+side+'!important;padding-right:'+side+'!important}}';
     var out=[];
     function cap(x){return x.replace(/(\d*\.?\d+)vw/g,function(m,n){return 'min('+m+', calc('+n+' * var(--fit-t)))'})}
     function walk(list,into){
