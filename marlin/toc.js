@@ -333,3 +333,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* "What I changed": no impact stats under the image pairs */
+(function(){var s=document.createElement('style');s.textContent='.change_section .change_impact,.change_pair .change_impact{display:none!important}';document.head.appendChild(s);})();
