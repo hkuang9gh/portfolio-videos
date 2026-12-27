@@ -200,3 +200,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   st.textContent='html body .challenge_constraints .challenge-box+.challenge_constraints-grid{margin-top:clamp(16px,1.5vw,28px)}@media (min-width:992px){html body .challenge_constraints .challenge-box{margin-top:clamp(48px,4vw,72px)}html body .challenge_constraints .challenge-box .challenge-box_text{font-size:clamp(26px,1.8vw,36px)!important}}html body .challenge-box .challenge-box_text{font-family:Figtree,sans-serif!important}';
   document.head.appendChild(st);
 })();
+/* original constraints section: heading left, rows on the page's right-hand column */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html body .challenge_constraints .shaped-split,html body .challenge_constraints .shaped-split *{font-family:Figtree,sans-serif!important}@media (min-width:992px){html body .challenge_constraints .shaped-split{margin-top:clamp(64px,5vw,96px)}html body .challenge_constraints .shaped-split_heading{font-size:clamp(26px,1.8vw,36px)!important}html body .challenge_constraints .shaped-split_intro{font-size:clamp(15px,.9375vw,18px)!important}html body .challenge_constraints .shaped-split_text{font-size:clamp(15px,.9vw,17px)!important}}';
+  document.head.appendChild(st);
+})();
