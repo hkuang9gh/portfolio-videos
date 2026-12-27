@@ -208,7 +208,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 /* challenge box and constraint cards under the overview pictures */
 (function(){
   var st=document.createElement('style');
-  st.textContent='html body .challenge_constraints .challenge-box+.challenge_constraints-grid{margin-top:clamp(16px,1.5vw,28px)}@media (min-width:992px){html body .challenge_constraints .challenge-box{margin-top:clamp(48px,4vw,72px)}html body .challenge_constraints .challenge-box .challenge-box_text{font-size:clamp(26px,1.8vw,36px)!important}}html body .challenge-box .challenge-box_text{font-family:Figtree,sans-serif!important}';
+  st.textContent='html body .challenge_constraints .challenge-box+.challenge_constraints-grid{margin-top:clamp(16px,1.5vw,28px)}@media (min-width:992px){html body .challenge_constraints .challenge-box{margin-top:clamp(48px,4vw,72px)}html body .challenge_constraints .challenge-box .challenge-box_text{font-size:clamp(28px,2.275vw,44px)!important;max-width:min(67.45vw,1295px)!important}html body .challenge-box{border-radius:clamp(20px,1.98vw,38px)!important}html body .challenge-box .challenge-box_icon{width:clamp(48px,3.6vw,69px)!important;height:clamp(48px,3.6vw,69px)!important;font-size:clamp(22px,1.575vw,30px)!important;margin-bottom:clamp(16px,1.19vw,23px)!important}html body .challenge-box .challenge-box_label{font-size:clamp(12px,.744vw,14px)!important;margin-bottom:clamp(28px,2.38vw,46px)!important}}html body .challenge-box .challenge-box_text{font-family:Figtree,sans-serif!important}';
   document.head.appendChild(st);
 })();
 /* original constraints section: heading left, rows on the page's right-hand column */
