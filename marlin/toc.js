@@ -149,23 +149,25 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1200);
 })();
-/* two directions: smaller screens with leader-line callouts (wide screens) */
+/* two directions: mode tabbing loops, smaller, with leader-line callouts */
 (function(){
-  var base='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@0ce8bc3c387dde8990192dc1434cf3a4c995a8e8/marlin/';
-  var files={'direction-a-edge-v1':['direction-a-edgecase-v1.png',0],'direction-b-frame-v1':['direction-b-edgecase-v1.png',-5]};
-  var rows=[[117,'20px status bar','#F2B84B'],[161,'20px labels','#F2B84B'],[193,'Shortest value: 7 W','#62D2F5'],[245,'Longest label','#62D2F5'],[276,'Longest value','#62D2F5']];
+  var base='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@95e79dfb854c7bfd5bbbd596ae62338d6a056b15/marlin/';
+  var files={'direction-a-edge-v1':['direction-edge-modes',0],'direction-b-frame-v1':['direction-frame-modes',-5]};
+  var rows=[[117,'20px status bar','#F2B84B'],[161,'20px labels','#F2B84B'],[193,'Shortest value: 0 W','#62D2F5'],[245,'Longest label','#62D2F5'],[276,'Longest value','#62D2F5']];
   var st=document.createElement('style');
-  st.textContent='.dir-annot{display:none}@media (min-width:1400px){.directions figure.has-annot>img{display:none!important}.directions figure.has-annot>.dir-annot{display:block;width:100%;height:auto;font-family:Figtree,sans-serif;font-size:15px}}';
+  st.textContent='.directions figure.has-annot>img{display:none!important}.dir-annot{position:relative;width:100%;font-family:Figtree,sans-serif}.dir-annot video{display:block;width:100%;height:auto}.dir-annot svg{display:none}@media (min-width:1400px){.dir-annot{aspect-ratio:794/400}.dir-annot video{position:absolute;left:28.967%;top:23.5%;width:50.378%}.dir-annot svg{display:block;position:absolute;inset:0;width:100%;height:100%;font-size:15px}}';
   document.head.appendChild(st);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p)p.catch(function(){})}else v.pause()})},{rootMargin:'200px'});
   document.querySelectorAll('.directions figure').forEach(function(f){
     var img=f.querySelector('img');if(!img)return;
     var key=Object.keys(files).filter(function(k){return img.src.indexOf(k)>-1})[0];if(!key)return;
-    var d=files[key][1],h='<image href="'+base+files[key][0]+'" x="230" y="94" width="400" height="212.5"/>';
+    var name=files[key][0],d=files[key][1],h='';
     rows.forEach(function(r){h+='<path d="M204 '+r[0]+'H'+(249+d)+'" stroke="#8a8a8a" fill="none"/><text x="196" y="'+(r[0]+5)+'" text-anchor="end" fill="'+r[2]+'">'+r[1]+'</text>'});
-    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    s.setAttribute('class','dir-annot');s.setAttribute('viewBox','0 0 794 400');s.setAttribute('role','img');
-    s.setAttribute('aria-label',img.alt+'. Callouts: 20px status bar and labels, shortest value 7 W, longest label Kalorien, longest value 9999 kcal.');
-    s.innerHTML=h;f.insertBefore(s,img);f.classList.add('has-annot');
+    var w=document.createElement('div');w.className='dir-annot';
+    var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.poster=base+name+'.jpg';v.src=base+name+'.mp4';
+    v.setAttribute('aria-label',img.alt+'. Cycles through ECO, MID, HIGH and OFF. Callouts: 20px status bar and labels, shortest value 0 W, longest label Calories, longest value 9999 kcal.');
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 794 400');s.setAttribute('aria-hidden','true');s.innerHTML=h;
+    w.appendChild(v);w.appendChild(s);f.insertBefore(w,img);f.classList.add('has-annot');io.observe(v);
   });
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1300);
 })();
