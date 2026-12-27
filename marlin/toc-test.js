@@ -1,5 +1,5 @@
 /* Marlin layout test: side navigation after the before/after */
-(function(){var st=document.createElement("style");st.textContent="\n@media (min-width:992px){\n  body.toc-on .toc-sec{box-shadow:0 2px 0 #1a1a1a;padding-left:42.6vw!important;padding-right:3.96vw!important}\n  body.toc-on .toc-sec :is(.problem_layout,.whitelabel_row,.whitelabel_split,.constraints_copy,.cproof_row,.proposal_track,.change_intro,.change_layout,.change_detail-stack,.system_intro,.full_row){grid-template-columns:minmax(0,1fr)!important;row-gap:1.6vw}\n  body.toc-on .toc-sec :is(.problem_layout,.whitelabel_row,.whitelabel_split,.constraints_copy,.cproof_row,.proposal_track,.change_intro,.change_layout,.system_intro,.full_row)>*{grid-column:1!important;grid-row:auto!important}\n  body.toc-on .toc-sec .change_detail-stack>.change_detail{grid-column:1!important}\n  body.toc-on .toc-sec .system_cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}\n  body.toc-on .toc-sec .callout_card{margin-left:0;margin-right:0;width:100%;max-width:none}\n}\n.toc_nav{position:fixed;left:3.96vw;top:38vh;z-index:20;display:flex;flex-direction:column;gap:1.1vw;opacity:0;pointer-events:none;transition:opacity .25s;font-family:Figtree,sans-serif}\n.toc_nav.is-shown{opacity:1;pointer-events:auto}\n.toc_link{font-family:Figtree,sans-serif!important;color:#6f7278;font-size:max(14px,1.05vw);line-height:1.3;text-decoration:none;transition:color .2s,font-size .2s}\n.toc_link:hover{color:#d4d4d4}\n.toc_link.is-active{color:#fff;font-size:max(20px,1.7vw);font-weight:600}\n@media (max-width:991px){.toc_nav{display:none}}\n";document.head.appendChild(st);})();
+(function(){var st=document.createElement("style");st.textContent="\n@media (min-width:992px){\n  body.toc-on .toc-sec{box-shadow:0 2px 0 #1a1a1a;padding-left:var(--toc-start,42.6vw)!important;padding-right:3.96vw!important}\n  body.toc-on .toc-sec :is(.problem_layout,.whitelabel_row,.whitelabel_split,.constraints_copy,.cproof_row,.proposal_track,.change_intro,.change_layout,.change_detail-stack,.system_intro,.full_row){grid-template-columns:minmax(0,1fr)!important;row-gap:1.6vw}\n  body.toc-on .toc-sec :is(.problem_layout,.whitelabel_row,.whitelabel_split,.constraints_copy,.cproof_row,.proposal_track,.change_intro,.change_layout,.system_intro,.full_row)>*{grid-column:1!important;grid-row:auto!important}\n  body.toc-on .toc-sec .change_detail-stack>.change_detail{grid-column:1!important}\n  body.toc-on .toc-sec .system_cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}\n  body.toc-on .toc-sec .callout_card{margin-left:0;margin-right:0;width:100%;max-width:none}\n}\n.toc_nav{position:fixed;left:var(--toc-list,3.96vw);top:38vh;z-index:20;display:flex;flex-direction:column;gap:1.1vw;opacity:0;pointer-events:none;transition:opacity .25s;font-family:Figtree,sans-serif}\n.toc_nav.is-shown{opacity:1;pointer-events:auto}\n.toc_link{font-family:Figtree,sans-serif!important;color:#6f7278;font-size:max(14px,1.05vw);line-height:1.3;text-decoration:none;transition:color .2s,font-size .2s}\n.toc_link:hover{color:#d4d4d4}\n.toc_link.is-active{color:#fff;font-size:max(20px,1.7vw);font-weight:600}\n@media (max-width:991px){.toc_nav{display:none}}\n";document.head.appendChild(st);})();
 (function(){
 function init(){
   var hero=document.querySelector('.hero_section.is-marlin'),res=document.querySelector('.results_section'),exp=document.querySelector('.expand_section');
@@ -29,6 +29,22 @@ function init(){
   }
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
   window.addEventListener('resize',update);update();
+
+  /* drag-to-adjust panel, only with ?adjust in the address */
+  if(/[?&]adjust/.test(location.search)){
+    var box=document.createElement('div');
+    box.style.cssText='position:fixed;right:1.2vw;bottom:1.2vw;z-index:9999;background:#fff;color:#111;border-radius:12px;padding:14px 16px;width:300px;font:13px/1.4 Figtree,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)';
+    [['Grid starts at','--toc-start',18,48,42.6],['Section list starts at','--toc-list',1,14,3.96]].forEach(function(c){
+      var lab=document.createElement('label');lab.style.cssText='display:block;margin:0 0 8px';
+      var t=document.createElement('div'),r=document.createElement('input');
+      r.type='range';r.min=c[2];r.max=c[3];r.step=0.1;r.value=c[4];r.style.width='100%';
+      function show(){t.textContent=c[0]+': '+(+r.value).toFixed(1)+'vw'}
+      r.addEventListener('input',function(){document.documentElement.style.setProperty(c[1],r.value+'vw');show()});
+      r.addEventListener('change',function(){window.dispatchEvent(new Event('resize'))});
+      show();lab.appendChild(t);lab.appendChild(r);box.appendChild(lab);
+    });
+    document.body.appendChild(box);
+  }
 
   /* trimmed "What I changed" (mock only) */
   var L={'Three metrics became two':'Less to read, more room to breathe.','A bigger assist banner':'The mode reads at a glance.','A takeover when you tab up':'A mode change is hard to miss.','Metrics regrouped':'Speed sits with range.','Metrics cut':'Power and calories came off.','A locked screen':'It says so before asking for a code.','Starts at 5, not 0':'Every digit is closer.','A back arrow':'Fix one digit, not all of them.','A fourth digit':'10\u00d7 more possible codes.','A wrong-code screen':'It says how to try again.','Settings in one step':'No more tabbing past every metric.','Settings keep your place':'Closing returns you where you were.','Exit at both ends':'A hold closes it from anywhere.','Delete trip, nested in settings':'A stray press can\u2019t wipe a trip.'};
