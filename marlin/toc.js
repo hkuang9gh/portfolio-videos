@@ -95,3 +95,21 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},800);
 })();
+/* neutral-lift cards and a three-step type scale (heading 50, card title 24, body 18 at 1920) */
+(function(){
+  function sel(list){return list.split(',').map(function(c){return 'html body.toc-on '+c.trim()}).join(',')}
+  var st=document.createElement('style');
+  st.textContent=sel('.media_ph, .whitelabel_stage, .constraints_item.constraints_item, .directions_block, .proposal_media, .system_viewer-media, .callout_card, .objectives_row')
+    +'{background-color:#232323!important;background-image:none!important}'
+    +'@media (min-width:992px){'
+    +sel('.whitelabel_title.whitelabel_title, .whitelabel_heading.whitelabel_heading, .proposal_subtitle, .change_title, .change_intro-title, .problem_heading.problem_heading, .section_header-title, .callout_text, .reel_step-title.reel_step-title')
+    +'{font-size:clamp(32px,2.6vw,50px)!important;line-height:1.1!important}'
+    +sel('.rs-t.rs-t')+'{font-size:clamp(24px,1.82vw,35px)!important}'
+    +sel('.constraints_item-title, .constraints_item-number, .system_card-title')+'{font-size:clamp(19px,1.25vw,24px)!important}'
+    +sel('.change_change-title, .change_change-arrow')+'{font-size:clamp(17px,1.04vw,20px)!important}'
+    +sel('.whitelabel_body, .overview_group-title, .overview_group-text, .reel_step-text.reel_step-text, .problem_section p, .objectives_section p, .rs-b p')
+    +'{font-size:clamp(15px,.9375vw,18px)!important}'
+    +'}';
+  document.head.appendChild(st);
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},900);
+})();
