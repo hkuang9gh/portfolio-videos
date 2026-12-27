@@ -130,3 +130,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   st.textContent='@media (min-width:768px){html body .whitelabel_row:not(.is-half),html body .change_layout,html body .problem_layout.is-split:not(.is-half),html body .results_layout{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;column-gap:48px!important}}';
   document.head.appendChild(st);
 })();
+/* right-column text runs to the right margin */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:768px){html body .whitelabel_row .whitelabel_body,html body .whitelabel_row p,html body .change_layout>div:not(:first-child) p,html body .problem_layout.is-split>*:not(:first-child),html body .problem_layout.is-split>*:not(:first-child) p{max-width:none!important}}';
+  document.head.appendChild(st);
+})();
