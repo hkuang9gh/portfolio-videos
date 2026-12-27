@@ -102,7 +102,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   st.textContent=sel('.media_ph, .whitelabel_stage, .constraints_item.constraints_item, .directions_block, .proposal_media, .system_viewer-media, .callout_card, .objectives_row')
     +'{background-color:#232323!important;background-image:none!important}'
     +'@media (min-width:992px){'
-    +sel('.whitelabel_title.whitelabel_title, .whitelabel_heading.whitelabel_heading, .proposal_subtitle, .change_title, .change_intro-title, .problem_heading.problem_heading, .section_header-title, .callout_text, .reel_step-title.reel_step-title')
+    +sel('.whitelabel_title.whitelabel_title')
+    +'{font-size:clamp(24px,2.2vw,41px)!important;line-height:1.2!important}'
+    +sel('.whitelabel_heading.whitelabel_heading, .proposal_subtitle, .change_title, .change_intro-title, .problem_heading.problem_heading, .section_header-title, .callout_text, .reel_step-title.reel_step-title')
     +'{font-size:clamp(32px,2.6vw,50px)!important;line-height:1.1!important}'
     +sel('.rs-t.rs-t')+'{font-size:clamp(24px,1.82vw,35px)!important}'
     +sel('.constraints_item-title, .constraints_item-number, .system_card-title')+'{font-size:clamp(19px,1.25vw,24px)!important}'
