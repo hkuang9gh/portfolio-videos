@@ -38,7 +38,7 @@ function init(){
     d.forEach(function(x,i){var list=x.querySelector('.change_detail-list');if(!list||!p[i])return;list.classList.add('is-under');p[i].insertBefore(list,p[i].querySelector('.change_impact'))});
   });
   var cf=document.createElement('style');
-  cf.textContent='.change_detail-list.is-under{grid-column:1/-1;width:100%;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:clamp(20px,1.67vw,32px);row-gap:20px;align-content:start;margin:0}.change_detail-list.is-under .change_change{margin:0}';
+  cf.textContent='.change_detail-list.is-under{grid-column:1/-1;width:100%;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:clamp(20px,1.67vw,32px);row-gap:20px;align-content:start;margin:0}.change_detail-list.is-under .change_change{margin:0}.change_pair:not(.is-active) .change_detail-list.is-under{visibility:hidden!important;opacity:0!important}.change_pair:not(.is-active) .change_detail-list.is-under *{visibility:hidden!important}';
   document.head.appendChild(cf);
   document.querySelectorAll('.change_impact-row').forEach(function(r){if(r.textContent.indexOf('[X]')>-1)r.style.display='none'});
   var intro=document.querySelector('.change_intro-copy p');if(intro)intro.textContent='Each change, before and after.';
