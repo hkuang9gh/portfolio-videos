@@ -184,7 +184,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 /* overview picture grid: shorter, and close to the text that introduces it */
 (function(){
   var st=document.createElement('style');
-  st.textContent='@media (min-width:768px){html body .challenge_constraints .overview-grid_component{aspect-ratio:16/6.5}}@media (min-width:992px){html body.toc-on .challenge_constraints.challenge_constraints{padding-top:0!important}html body .challenge_constraints .overview-grid_component{margin-top:clamp(32px,2.5vw,48px)}}';
+  st.textContent='@media (min-width:768px){html body .challenge_constraints .overview-grid_component{aspect-ratio:16/6.5}}@media (min-width:992px){html body.toc-on .challenge_constraints.challenge_constraints{padding-top:0!important}html body .challenge_constraints .overview-grid_component{margin-top:0}}';
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1500);
 })();
@@ -192,5 +192,11 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 (function(){
   var st=document.createElement('style');
   st.textContent='@media (min-width:992px){html body .section_eyebrow.section_eyebrow{position:relative;font-size:clamp(12px,.73vw,14px)!important;padding-left:4px!important}html body .whitelabel_inner>.section_eyebrow.section_eyebrow,html body .system_inner>.section_eyebrow.section_eyebrow{top:-8px}}';
+  document.head.appendChild(st);
+})();
+/* challenge box and constraint cards under the overview pictures */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html body .challenge_constraints .challenge-box+.challenge_constraints-grid{margin-top:clamp(16px,1.5vw,28px)}@media (min-width:992px){html body .challenge_constraints .challenge-box{margin-top:clamp(48px,4vw,72px)}html body .challenge_constraints .challenge-box .challenge-box_text{font-size:clamp(26px,1.8vw,36px)!important}}';
   document.head.appendChild(st);
 })();
