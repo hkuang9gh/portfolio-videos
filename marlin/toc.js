@@ -32,10 +32,14 @@ function init(){
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
   window.addEventListener('resize',update);update();
 
-  /* trimmed "What I changed" */
-  var L={'Three metrics became two':'Less to read, more room to breathe.','A bigger assist banner':'The mode reads at a glance.','A takeover when you tab up':'A mode change is hard to miss.','Metrics regrouped':'Speed sits with range.','Metrics cut':'Power and calories came off.','A locked screen':'It says so before asking for a code.','Starts at 5, not 0':'Every digit is closer.','A back arrow':'Fix one digit, not all of them.','A fourth digit':'10\u00d7 more possible codes.','A wrong-code screen':'It says how to try again.','Settings in one step':'No more tabbing past every metric.','Settings keep your place':'Closing returns you where you were.','Exit at both ends':'A hold closes it from anywhere.','Delete trip, nested in settings':'A stray press can\u2019t wipe a trip.'};
-  document.querySelectorAll('.change_change').forEach(function(c){var b=c.children[1];if(!b||b.children.length<2)return;var k=b.children[0].textContent.trim();if(L[k])b.children[1].textContent=L[k]});
-  document.querySelectorAll('.change_detail-sub').forEach(function(e){e.style.display='none'});
+  /* "What I changed": the issue sits under the section title, the fixes sit under the images */
+  document.querySelectorAll('.change_layout').forEach(function(l){
+    var d=l.querySelectorAll('.change_detail'),p=l.querySelectorAll('.change_pair');
+    d.forEach(function(x,i){var list=x.querySelector('.change_detail-list');if(!list||!p[i])return;list.classList.add('is-under');p[i].insertBefore(list,p[i].querySelector('.change_impact'))});
+  });
+  var cf=document.createElement('style');
+  cf.textContent='.change_detail-list.is-under{grid-column:1/-1;width:100%;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));column-gap:clamp(20px,1.67vw,32px);row-gap:20px;align-content:start;margin:0}.change_detail-list.is-under .change_change{margin:0}';
+  document.head.appendChild(cf);
   document.querySelectorAll('.change_impact-row').forEach(function(r){if(r.textContent.indexOf('[X]')>-1)r.style.display='none'});
   var intro=document.querySelector('.change_intro-copy p');if(intro)intro.textContent='Each change, before and after.';
   window.dispatchEvent(new Event('resize'));
