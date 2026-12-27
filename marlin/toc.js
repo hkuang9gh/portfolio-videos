@@ -294,3 +294,16 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   }
   [1200,2600,4600].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
 })();
+
+/* Final Designs: text block centred in the right 40% of the width inside the page margins */
+(function(){
+  function fit(){
+    [].forEach.call(document.querySelectorAll('.reel_step'),function(s){
+      if(window.innerWidth<992){s.style.removeProperty('padding-left');s.style.removeProperty('padding-right');return;}
+      var w=s.clientWidth,m=Math.max(window.innerWidth*0.0396,w/2-810),col=(w-2*m)*0.4,t=Math.min(480,col),side=(col-t)/2;
+      s.style.setProperty('padding-left',(w-m-col+side)+'px','important');
+      s.style.setProperty('padding-right',(m+side)+'px','important');
+    });
+  }
+  fit();[300,900,2100].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
+})();
