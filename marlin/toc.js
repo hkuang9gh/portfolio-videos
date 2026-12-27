@@ -320,7 +320,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     var B='.objectives_section .objectives_row.fx-b',D='.objectives_section .objectives_row.fx-d',A=B+','+D;
     css.textContent=
       A+'{padding:clamp(22px,1.67vw,32px)!important;justify-content:space-between!important;gap:40px!important;box-sizing:border-box}'+
-      '.fx-b .results_stat,.fx-d .results_stat{width:56px!important;height:56px!important;border:1px dashed #6a6a6a;border-radius:10px;flex:none;overflow:hidden}'+
+      '.fx-b .results_stat,.fx-d .results_stat{width:56px!important;height:56px!important;border:1px dashed #6a6a6a;border-radius:10px;flex:none;overflow:hidden;font-size:0!important;color:transparent!important;margin:0!important}'+
       '.fx-b .results_stat>*,.fx-d .results_stat>*{display:none!important}'+
       B+' .results_card-body{gap:16px!important}'+
       B+' .results_card-title{font-size:clamp(26px,2.14vw,41px)!important;line-height:1.1!important;letter-spacing:-.01em!important;font-weight:600!important;margin:0!important}'+
