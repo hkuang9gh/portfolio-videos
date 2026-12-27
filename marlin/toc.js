@@ -141,3 +141,11 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   st.textContent='@media (min-width:768px){html body.toc-on .whitelabel_row .whitelabel_body.whitelabel_body{max-width:none!important}}';
   document.head.appendChild(st);
 })();
+/* text sits closer to the picture it introduces; section spacing is unchanged */
+(function(){
+  var st=document.createElement('style');
+  var p='html body.toc-on .whitelabel_inner>.whitelabel_row+';
+  st.textContent='@media (min-width:992px){'+p+'.w-embed,'+p+'.constraints_stage,'+p+'.whitelabel_figure{margin-top:calc(clamp(40px,2.5vw,48px) - min(6vw, calc(6 * var(--fit-t))))!important}}';
+  document.head.appendChild(st);
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},1200);
+})();
