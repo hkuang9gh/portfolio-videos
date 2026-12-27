@@ -174,6 +174,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   var st=document.createElement('style');
   st.textContent='@media (min-width:992px){html body .sec-rule.sec-rule{border-top:1px solid #333!important;padding-top:min(6vw,calc(6 * var(--fit-t)))!important}}';
   document.head.appendChild(st);
-  document.querySelectorAll('.toc-sec .section_eyebrow').forEach(function(e){e.parentElement.classList.add('sec-rule')});
+  document.querySelectorAll('.section_eyebrow').forEach(function(e){e.parentElement.classList.add('sec-rule')});
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1400);
 })();
