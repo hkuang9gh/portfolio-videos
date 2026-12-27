@@ -10,7 +10,7 @@ function init(){
   var reel=secs.filter(function(e){return e.classList.contains('reel_track')})[0];
   secs.forEach(function(e){if(e===reel)return;e.classList.add('toc-sec');if(getComputedStyle(e).position==='static'){e.style.position='relative';e.style.zIndex=3}var c=getComputedStyle(e).backgroundColor;if(c==='rgba(0, 0, 0, 0)')e.style.backgroundColor='#1a1a1a'});
   // one gap between sections, no divider lines
-  secs.forEach(function(e,i){e.style.borderTop='0';var p=secs[i-1];if(!p||window.innerWidth<992||Math.abs(p.getBoundingClientRect().bottom-e.getBoundingClientRect().top)>2)return;var G=128,pb=parseFloat(getComputedStyle(p).paddingBottom)||0,pt=parseFloat(getComputedStyle(e).paddingTop)||0;if(pb+pt>G)e.style.setProperty('padding-top',Math.max(0,G-pb)+'px','important')});
+  secs.forEach(function(e){e.style.borderTop='0'});
   document.body.classList.add('toc-on');
   function find(sel,text){return secs.filter(function(e){return (e.matches(sel)||e.querySelector(sel))&&(!text||e.textContent.indexOf(text)>-1)})[0]}
   var items=[['Context',find('.problem_section','Four things')],['Research',find('.whitelabel_section','Five ways in')],['Pivot',find('.whitelabel_section','vendor meeting')],['Constraints',find('.constraints_section')],['Two directions',find('.whitelabel_section','Two directions')],['What I changed',find('.change_section')],['Final designs',reel],['System',find('.system_section')],['Reflection',find('.problem_section','Reflection')]].filter(function(i){return i[1]});
