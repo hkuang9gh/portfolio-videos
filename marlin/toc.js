@@ -159,7 +159,18 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   var st=document.createElement('style');
   st.textContent='.directions figure.has-annot>img{display:none!important}.dir-annot{position:relative;width:100%;font-family:Figtree,sans-serif}.dir-annot video{display:block;width:100%;height:auto}.dir-annot svg{display:none}.dir-key{display:none}@media (min-width:1400px){.dir-annot{aspect-ratio:634/320}.dir-annot video{position:absolute;left:18.454%;top:16.875%;width:63.09%}.dir-annot svg{display:block;position:absolute;inset:0;width:100%;height:100%;font-size:13.5px;font-weight:700}.dir-key{display:block;position:absolute;left:16px;bottom:6px;z-index:2;margin:0;padding:0;list-style:none;font:500 clamp(15px,.9375vw,18px)/1.2 Figtree,sans-serif;color:#d6d6d6}.dir-key li{display:flex;align-items:center;gap:10px;margin:0 0 10px}.dir-key b{display:flex;align-items:center;justify-content:center;width:32px;height:23px;border-radius:12px;background:#ff2d55;color:#fff;font-size:13px;font-weight:700}}.directions figure.has-annot{position:relative}.directions figure.has-annot>figcaption{display:none!important}.dir-tag{position:absolute;top:16px;left:16px;z-index:2;padding:7px 14px;border-radius:999px;background:#111;color:#fff;font:700 clamp(12px,.825vw,16px)/1 Figtree,sans-serif;letter-spacing:.048em;text-transform:uppercase}';
   document.head.appendChild(st);
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p)p.catch(function(){})}else v.pause()})},{rootMargin:'200px'});
+  /* the two loops start on the same frame and stay locked together */
+  var vids=[];
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;v.dataset.on=e.isIntersecting?'1':'';if(e.isIntersecting&&v.preload!=='auto'){v.preload='auto';v.load()}else if(!e.isIntersecting)v.pause()})},{rootMargin:'200px'});
+  setInterval(function(){
+    var on=vids.filter(function(v){return v.dataset.on});if(!on.length)return;
+    if(on.some(function(v){return v.paused})){
+      if(on.some(function(v){return v.readyState<3})){on.forEach(function(v){v.pause()});return}
+      on.forEach(function(v){v.currentTime=0});
+      on.forEach(function(v){var p=v.play();if(p)p.catch(function(){})});return;
+    }
+    var a=on[0];on.slice(1).forEach(function(v){var d=Math.abs(a.currentTime-v.currentTime);if(d>0.06&&d<a.duration-0.3)v.currentTime=a.currentTime});
+  },200);
   document.querySelectorAll('.directions figure').forEach(function(f){
     var img=f.querySelector('img');if(!img)return;
     var key=Object.keys(files).filter(function(k){return img.src.indexOf(k)>-1})[0];if(!key)return;
@@ -169,7 +180,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.poster=base+name+'.jpg';v.src=base+name+'.mp4';
     v.setAttribute('aria-label',img.alt+'. Cycles through ECO, MID, HIGH and OFF. Callouts: 20px minimum text, shortest value 0 W, longest label and value Calories 9999 kcal.');
     var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','113 40 634 320');s.setAttribute('aria-hidden','true');s.innerHTML=h;
-    var t=document.createElement('div');t.className='dir-tag';t.textContent=name==='direction-edge-modes'?'Version A':'Version B';f.appendChild(t);var k=document.createElement('ol');k.className='dir-key';k.innerHTML=keys.map(function(x,i){return '<li><b>'+(i+1)+'</b>'+x+'</li>'}).join('');f.appendChild(k);w.appendChild(v);w.appendChild(s);f.insertBefore(w,img);f.classList.add('has-annot');io.observe(v);
+    var t=document.createElement('div');t.className='dir-tag';t.textContent=name==='direction-edge-modes'?'Version A':'Version B';f.appendChild(t);var k=document.createElement('ol');k.className='dir-key';k.innerHTML=keys.map(function(x,i){return '<li><b>'+(i+1)+'</b>'+x+'</li>'}).join('');f.appendChild(k);w.appendChild(v);w.appendChild(s);f.insertBefore(w,img);f.classList.add('has-annot');vids.push(v);io.observe(v);
   });
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1300);
 })();
