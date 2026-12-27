@@ -188,3 +188,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1500);
 })();
+/* eyebrows: more air above the headline, and lined up with the headline's first letter */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:992px){html body .section_eyebrow.section_eyebrow{position:relative;font-size:clamp(12px,.73vw,14px)!important;padding-left:4px!important}html body .whitelabel_inner>.section_eyebrow.section_eyebrow,html body .system_inner>.section_eyebrow.section_eyebrow{top:-8px}}';
+  document.head.appendChild(st);
+})();
