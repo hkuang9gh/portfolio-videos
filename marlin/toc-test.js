@@ -43,14 +43,14 @@ function init(){
 if(document.readyState==='complete')setTimeout(init,100);else window.addEventListener('load',function(){setTimeout(init,100)});
 })();
 
-/* test page only: no section list, content capped at 1440px, type capped to match */
+/* test page only: no section list, content capped at 1440px, type capped at its 1680px-screen size */
 (function(){
-  var W=1440, side='max(3.96vw, calc((100% - '+W+'px) / 2))';
+  var W=1440, T=1680, side='max(3.96vw, calc((100% - '+W+'px) / 2))';
   function run(){
     var css='.toc_nav{display:none!important}@media (min-width:992px){'
       +'body.toc-on .toc-sec,body .expand_section,body .nav.is-marlin{padding-left:'+side+'!important;padding-right:'+side+'!important}}';
     var out=[];
-    function cap(v){return v.replace(/(\d*\.?\d+)vw/g,function(m,n){return 'min('+m+', '+(Math.round(n*W)/100)+'px)'})}
+    function cap(v){return v.replace(/(\d*\.?\d+)vw/g,function(m,n){return 'min('+m+', '+(Math.round(n*T)/100)+'px)'})}
     function walk(list,into){
       [].slice.call(list).forEach(function(r){
         if(r.media){var t=r.media.mediaText;if(/max-width/.test(t))return;var inner=[];walk(r.cssRules,inner);if(inner.length)into.push('@media '+t+'{'+inner.join('')+'}');return}
@@ -58,7 +58,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
         var f=r.style.fontSize;if(!f||f.indexOf('vw')<0)return;
         into.push(r.selectorText+'{font-size:'+cap(f)+(r.style.getPropertyPriority('font-size')?'!important':'')+'}')})}
     [].slice.call(document.styleSheets).forEach(function(s){var rs;try{rs=s.cssRules}catch(e){return}walk(rs,out)});
-    var st=document.createElement('style');st.textContent=css+'@media (min-width:'+Math.round(W/0.9208)+'px){'+out.join('')+'}';
+    var st=document.createElement('style');st.textContent=css+'@media (min-width:'+T+'px){'+out.join('')+'}';
     document.head.appendChild(st);window.dispatchEvent(new Event('resize'))}
   if(document.readyState==='complete')setTimeout(run,200);else window.addEventListener('load',function(){setTimeout(run,200)});
 })();
