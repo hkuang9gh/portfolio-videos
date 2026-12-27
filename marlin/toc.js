@@ -113,3 +113,10 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},900);
 })();
+/* shorter lines: cap running text at about 70-75 characters */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:992px){html body.toc-on .whitelabel_body.whitelabel_body,html body.toc-on .change_intro-copy p,html body.toc-on .rs-b p,html body.toc-on .objectives_section p{max-width:36em!important}}';
+  document.head.appendChild(st);
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},1000);
+})();
