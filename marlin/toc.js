@@ -149,3 +149,23 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1200);
 })();
+/* two directions: smaller screens with leader-line callouts (wide screens) */
+(function(){
+  var base='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@0ce8bc3c387dde8990192dc1434cf3a4c995a8e8/marlin/';
+  var files={'direction-a-edge-v1':['direction-a-edgecase-v1.png',0],'direction-b-frame-v1':['direction-b-edgecase-v1.png',-5]};
+  var rows=[[117,'20px status bar','#F2B84B'],[161,'20px labels','#F2B84B'],[193,'Shortest value: 7 W','#62D2F5'],[245,'Longest label','#62D2F5'],[276,'Longest value','#62D2F5']];
+  var st=document.createElement('style');
+  st.textContent='.dir-annot{display:none}@media (min-width:1400px){.directions figure.has-annot>img{display:none!important}.directions figure.has-annot>.dir-annot{display:block;width:100%;height:auto;font-family:Figtree,sans-serif;font-size:15px}}';
+  document.head.appendChild(st);
+  document.querySelectorAll('.directions figure').forEach(function(f){
+    var img=f.querySelector('img');if(!img)return;
+    var key=Object.keys(files).filter(function(k){return img.src.indexOf(k)>-1})[0];if(!key)return;
+    var d=files[key][1],h='<image href="'+base+files[key][0]+'" x="230" y="94" width="400" height="212.5"/>';
+    rows.forEach(function(r){h+='<path d="M204 '+r[0]+'H'+(249+d)+'" stroke="#8a8a8a" fill="none"/><text x="196" y="'+(r[0]+5)+'" text-anchor="end" fill="'+r[2]+'">'+r[1]+'</text>'});
+    var s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','dir-annot');s.setAttribute('viewBox','0 0 794 400');s.setAttribute('role','img');
+    s.setAttribute('aria-label',img.alt+'. Callouts: 20px status bar and labels, shortest value 7 W, longest label Kalorien, longest value 9999 kcal.');
+    s.innerHTML=h;f.insertBefore(s,img);f.classList.add('has-annot');
+  });
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},1300);
+})();
