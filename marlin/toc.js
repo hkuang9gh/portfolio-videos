@@ -181,3 +181,10 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.querySelectorAll('.section_eyebrow').forEach(function(e){e.parentElement.classList.add('sec-rule')});
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1400);
 })();
+/* overview picture grid: shorter, and close to the text that introduces it */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:768px){html body .challenge_constraints .overview-grid_component{aspect-ratio:16/6.5}}@media (min-width:992px){html body.toc-on .challenge_constraints.challenge_constraints{padding-top:0!important}html body .challenge_constraints .overview-grid_component{margin-top:clamp(32px,2.5vw,48px)}}';
+  document.head.appendChild(st);
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},1500);
+})();
