@@ -197,6 +197,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 /* challenge box and constraint cards under the overview pictures */
 (function(){
   var st=document.createElement('style');
-  st.textContent='html body .challenge_constraints .challenge-box+.challenge_constraints-grid{margin-top:clamp(16px,1.5vw,28px)}@media (min-width:992px){html body .challenge_constraints .challenge-box{margin-top:clamp(48px,4vw,72px)}html body .challenge_constraints .challenge-box .challenge-box_text{font-size:clamp(26px,1.8vw,36px)!important}}';
+  st.textContent='html body .challenge_constraints .challenge-box+.challenge_constraints-grid{margin-top:clamp(16px,1.5vw,28px)}@media (min-width:992px){html body .challenge_constraints .challenge-box{margin-top:clamp(48px,4vw,72px)}html body .challenge_constraints .challenge-box .challenge-box_text{font-size:clamp(26px,1.8vw,36px)!important}}html body .challenge-box .challenge-box_text{font-family:Figtree,sans-serif!important}';
   document.head.appendChild(st);
 })();
