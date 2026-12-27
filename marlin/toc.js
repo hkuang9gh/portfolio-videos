@@ -124,3 +124,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1100);
 })();
+/* title-and-text rows use the same 40/60 split as the media blocks (.whitelabel_split) */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:768px){html body .whitelabel_row:not(.is-half),html body .change_layout,html body .problem_layout.is-split:not(.is-half),html body .results_layout{display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;column-gap:48px!important}}';
+  document.head.appendChild(st);
+})();
