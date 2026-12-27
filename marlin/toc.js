@@ -264,3 +264,13 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   function shut(){[].forEach.call(document.querySelectorAll('details.rs-row[open]'),function(d){d.open=false});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shut);else shut();
 })();
+
+/* chosen direction: chip-to-image gap matches the visible heading-to-text gap */
+(function(){
+  function fit(){
+    var sec=document.querySelector('.proposal_section');if(!sec)return;
+    var b=[].filter.call(sec.querySelectorAll('button'),function(x){return x.textContent.trim()==='Ride'})[0];
+    if(b)b.parentElement.style.marginBottom=window.innerWidth>=992?'clamp(20px,1.67vw,32px)':'';
+  }
+  fit();[300,900,2100].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
+})();
