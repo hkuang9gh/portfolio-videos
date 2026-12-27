@@ -78,20 +78,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   +'}';
   document.head.appendChild(st);
 })();
-/* whitelabel: title left, copy right, full-width before/after card below */
-(function(){
-  var st=document.createElement('style');
-  st.textContent='@media (min-width:992px){'
-  +'.whitelabel_section .whitelabel_split{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:calc(var(--fit-t) * 3.4)!important}'
-  +'.whitelabel_section .whitelabel_split-text{display:grid!important;grid-template-columns:38.8% minmax(0,1fr)!important;column-gap:2.96%!important;align-items:start!important;width:100%!important;max-width:none!important}'
-  +'.whitelabel_section .whitelabel_split-text>*{margin-top:0!important;max-width:none!important}'
-  +'.whitelabel_section .whitelabel_split-media{width:100%!important;max-width:none!important}'
-  +'.whitelabel_stage .whitelabel_item.is-ride{width:min(70%, calc(var(--fit-t) * 26))!important}'
-  +'.whitelabel_stage .whitelabel_screen-row{width:min(94%, calc(var(--fit-t) * 36))!important}'
-  +'}';
-  document.head.appendChild(st);
-  setTimeout(function(){window.dispatchEvent(new Event('resize'))},600);
-})();
 /* vertical rhythm matched to the Loop page: one gap (6 type units, ~112px) */
 (function(){
   var G='min(6vw, calc(6 * var(--fit-t)))';
@@ -101,7 +87,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   +s+':not(.results_section){padding-top:'+G+'!important;padding-bottom:0!important}'
   +s+'.change_section{padding-bottom:'+G+'!important}'
   +s+' .whitelabel_inner,'+s+' .system_inner{row-gap:'+G+'!important}'
-  +'.whitelabel_section .whitelabel_split.whitelabel_split{gap:'+G+'!important}'
   +s+' .change_group{margin-top:0!important;margin-bottom:0!important;padding-top:'+G+'!important}'
   +'.constraints_section .constraints_copy{row-gap:min(1.8vw, calc(1.8 * var(--fit-t)))!important}'
   +'}';
