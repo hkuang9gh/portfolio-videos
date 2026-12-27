@@ -258,3 +258,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150)});
   [300,900,2100,4200].forEach(function(ms){setTimeout(run,ms)});
 })();
+
+/* research rows start closed */
+(function(){
+  function shut(){[].forEach.call(document.querySelectorAll('details.rs-row[open]'),function(d){d.open=false});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',shut);else shut();
+})();
