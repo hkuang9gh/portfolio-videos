@@ -1,5 +1,5 @@
-/* Marlin layout test: side navigation after the before/after */
-(function(){var st=document.createElement("style");st.textContent="\n@media (min-width:992px){\n  body.toc-on .toc-sec{box-shadow:0 2px 0 #1a1a1a;padding-left:var(--toc-start,21vw)!important;padding-right:3.96vw!important}\n  body.toc-on .toc-sec .cproof{padding-left:0!important;padding-right:0!important}\n}\n.toc_nav{position:fixed;left:3.96vw;top:38vh;z-index:20;display:flex;flex-direction:column;gap:.75vw;opacity:0;pointer-events:none;transition:opacity .25s;font-family:Figtree,sans-serif}\n.toc_nav.is-shown{opacity:1;pointer-events:auto}\n.toc_link{font-family:Figtree,sans-serif!important;color:#6f7278;font-size:max(12px,.82vw);line-height:1.3;text-decoration:none;transition:color .2s,font-size .2s}\n.toc_link:hover{color:#d4d4d4}\n.toc_link.is-active{color:#fff;font-size:max(14px,1.05vw);font-weight:600}\n@media (max-width:991px){.toc_nav{display:none}}\n";document.head.appendChild(st);})();
+/* Marlin+ case study: side navigation after the before/after, content from 18vw */
+(function(){var st=document.createElement("style");st.textContent="\n@media (min-width:992px){\n  body.toc-on .toc-sec{box-shadow:0 2px 0 #1a1a1a;padding-left:var(--toc-start,18vw)!important;padding-right:var(--toc-end,3.96vw)!important}\n}\n.constraints_section .whitelabel_inner>.w-script{position:absolute!important}\n.directions_frame{display:none!important}\n.toc_nav{position:fixed;left:3.96vw;top:38vh;z-index:20;display:flex;flex-direction:column;gap:.75vw;opacity:0;pointer-events:none;transition:opacity .25s;font-family:Figtree,sans-serif}\n.toc_nav.is-shown{opacity:1;pointer-events:auto}\n.toc_link{font-family:Figtree,sans-serif!important;color:#6f7278;font-size:max(12px,.82vw);line-height:1.3;text-decoration:none;transition:color .2s,font-size .2s}\n.toc_link:hover{color:#d4d4d4}\n.toc_link.is-active{color:#fff;font-size:max(14px,1.05vw);font-weight:600}\n@media (max-width:991px){.toc_nav{display:none}}\n";document.head.appendChild(st);})();
 (function(){
 function init(){
   var hero=document.querySelector('.hero_section.is-marlin'),res=document.querySelector('.results_section'),exp=document.querySelector('.expand_section');
@@ -9,6 +9,8 @@ function init(){
   if(res)secs.push(res);
   var reel=secs.filter(function(e){return e.classList.contains('reel_track')})[0];
   secs.forEach(function(e){if(e===reel)return;e.classList.add('toc-sec');if(getComputedStyle(e).position==='static'){e.style.position='relative';e.style.zIndex=3}var c=getComputedStyle(e).backgroundColor;if(c==='rgba(0, 0, 0, 0)')e.style.backgroundColor='#1a1a1a'});
+  // one gap between sections, no divider lines
+  secs.forEach(function(e,i){e.style.borderTop='0';var p=secs[i-1];if(!p||window.innerWidth<992||Math.abs(p.getBoundingClientRect().bottom-e.getBoundingClientRect().top)>2)return;var G=128,pb=parseFloat(getComputedStyle(p).paddingBottom)||0,pt=parseFloat(getComputedStyle(e).paddingTop)||0;if(pb+pt>G)e.style.setProperty('padding-top',Math.max(0,G-pb)+'px','important')});
   document.body.classList.add('toc-on');
   function find(sel,text){return secs.filter(function(e){return (e.matches(sel)||e.querySelector(sel))&&(!text||e.textContent.indexOf(text)>-1)})[0]}
   var items=[['Context',find('.problem_section','Four things')],['Research',find('.whitelabel_section','Five ways in')],['Pivot',find('.whitelabel_section','vendor meeting')],['Constraints',find('.constraints_section')],['Two directions',find('.whitelabel_section','Two directions')],['What I changed',find('.change_section')],['Final designs',reel],['System',find('.system_section')],['Reflection',find('.problem_section','Reflection')]].filter(function(i){return i[1]});
@@ -30,23 +32,7 @@ function init(){
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
   window.addEventListener('resize',update);update();
 
-  /* drag-to-adjust panel, only with ?adjust in the address */
-  if(/[?&]adjust/.test(location.search)){
-    var box=document.createElement('div');
-    box.style.cssText='position:fixed;right:1.2vw;bottom:1.2vw;z-index:9999;background:#fff;color:#111;border-radius:12px;padding:14px 16px;width:300px;font:13px/1.4 Figtree,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.5)';
-    [['Grid starts at','--toc-start',16,44,21]].forEach(function(c){
-      var lab=document.createElement('label');lab.style.cssText='display:block;margin:0 0 8px';
-      var t=document.createElement('div'),r=document.createElement('input');
-      r.type='range';r.min=c[2];r.max=c[3];r.step=0.1;r.value=c[4];r.style.width='100%';
-      function show(){t.textContent=c[0]+': '+(+r.value).toFixed(1)+'vw'}
-      r.addEventListener('input',function(){document.documentElement.style.setProperty(c[1],r.value+'vw');show()});
-      r.addEventListener('change',function(){window.dispatchEvent(new Event('resize'))});
-      show();lab.appendChild(t);lab.appendChild(r);box.appendChild(lab);
-    });
-    document.body.appendChild(box);
-  }
-
-  /* trimmed "What I changed" (mock only) */
+  /* trimmed "What I changed" */
   var L={'Three metrics became two':'Less to read, more room to breathe.','A bigger assist banner':'The mode reads at a glance.','A takeover when you tab up':'A mode change is hard to miss.','Metrics regrouped':'Speed sits with range.','Metrics cut':'Power and calories came off.','A locked screen':'It says so before asking for a code.','Starts at 5, not 0':'Every digit is closer.','A back arrow':'Fix one digit, not all of them.','A fourth digit':'10\u00d7 more possible codes.','A wrong-code screen':'It says how to try again.','Settings in one step':'No more tabbing past every metric.','Settings keep your place':'Closing returns you where you were.','Exit at both ends':'A hold closes it from anywhere.','Delete trip, nested in settings':'A stray press can\u2019t wipe a trip.'};
   document.querySelectorAll('.change_change').forEach(function(c){var b=c.children[1];if(!b||b.children.length<2)return;var k=b.children[0].textContent.trim();if(L[k])b.children[1].textContent=L[k]});
   document.querySelectorAll('.change_detail-sub').forEach(function(e){e.style.display='none'});
@@ -56,3 +42,22 @@ function init(){
 }
 if(document.readyState==='complete')setTimeout(init,100);else window.addEventListener('load',function(){setTimeout(init,100)});
 })();
+
+/* test page only: flip between margin options */
+(function(){
+  var opts=[['Now 18 / 4','18vw','3.96vw'],['Centered 18 / 18','18vw','18vw'],['Centered 14 / 14','14vw','14vw']];
+  var box=document.createElement('div');
+  box.style.cssText='position:fixed;right:16px;bottom:16px;z-index:99;display:flex;gap:4px;padding:6px;background:#fff;border-radius:10px;font:600 13px Figtree,sans-serif';
+  var btns=opts.map(function(o,i){
+    var b=document.createElement('button');b.type='button';b.textContent=o[0];
+    b.style.cssText='border:0;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer';
+    b.onclick=function(){pick(i)};box.appendChild(b);return b});
+  function pick(i){
+    var r=document.documentElement;
+    var anchor=[].slice.call(document.querySelectorAll('.toc-sec')).filter(function(e){var q=e.getBoundingClientRect();return q.top<=innerHeight/2&&q.bottom>innerHeight/2})[0];
+    var at=anchor?anchor.getBoundingClientRect().top/Math.max(1,anchor.offsetHeight):0;
+    r.style.setProperty('--toc-start',opts[i][1]);r.style.setProperty('--toc-end',opts[i][2]);
+    btns.forEach(function(b,j){b.style.background=j===i?'#1a1a1a':'transparent';b.style.color=j===i?'#fff':'#1a1a1a'});
+    window.dispatchEvent(new Event('resize'));
+    if(anchor)setTimeout(function(){scrollBy(0,anchor.getBoundingClientRect().top-at*anchor.offsetHeight)},50)}
+  document.body.appendChild(box);pick(0)})();
