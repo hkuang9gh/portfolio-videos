@@ -78,3 +78,10 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   +'}';
   document.head.appendChild(st);
 })();
+/* trial: black Square one band, cards in the old page colour */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='.constraints_section.toc-sec{background:linear-gradient(#1a1a1a,#000 96px,#000 calc(100% - 96px),#1a1a1a)!important;box-shadow:none!important;padding-top:96px!important}'
+  +'.constraints_section .constraints_item{background-color:#1a1a1a!important}';
+  document.head.appendChild(st);
+})();
