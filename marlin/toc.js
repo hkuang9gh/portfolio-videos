@@ -119,8 +119,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 (function(){
   var st=document.createElement('style');
   st.textContent='html body.toc-on .toc-sec.challenge_constraints.challenge_constraints.challenge_constraints.challenge_constraints.challenge_constraints{padding-top:clamp(28px,2.5vw,48px)!important}'
-    +'@media (min-width:768px){body .expand_section+.whitelabel_section .whitelabel_row p{grid-column:2!important;margin:0!important}body .expand_section+.whitelabel_section .whitelabel_row p+p{margin-top:1.2em!important}body .expand_section+.whitelabel_section .whitelabel_row{row-gap:0!important}}'
-    +'html body.toc-on .expand_section+.whitelabel_section.toc-sec.toc-sec.toc-sec .whitelabel_inner.whitelabel_inner.whitelabel_inner{row-gap:0!important}'
+    +'@media (min-width:768px){body .expand_section+.whitelabel_section .whitelabel_row p{grid-column:2!important;margin:0!important}body .expand_section+.whitelabel_section .whitelabel_row{row-gap:1.2em!important}html body .challenge_constraints .challenge_constraints-grid.challenge_constraints-grid{column-gap:2vw!important}}'
     +'@media (min-width:992px){html body.toc-on .challenge_constraints .challenge_constraints-title{font-size:clamp(19px,1.15vw,22px)!important}html body.toc-on .challenge_constraints .challenge_constraints-text{font-size:clamp(15px,.9375vw,18px)!important}}';
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1100);
