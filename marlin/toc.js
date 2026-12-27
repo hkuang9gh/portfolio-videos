@@ -275,22 +275,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   fit();[300,900,2100].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
 })();
 
-/* Final Designs: text column starts on the page's right column; device shifts left to clear it */
-(function(){
-  var css=document.createElement('style');
-  css.textContent='@media (min-width:992px){.reel_gallery .reel_device{left:-19.4vw!important}}';
-  document.head.appendChild(css);
-  function fit(){
-    var ref=[].filter.call(document.querySelectorAll('.whitelabel_body'),function(e){return e.getBoundingClientRect().width})[0];
-    var x=ref&&ref.getBoundingClientRect().left;
-    [].forEach.call(document.querySelectorAll('.reel_step'),function(s){
-      if(window.innerWidth>=992&&x)s.style.setProperty('padding-left',(x-s.getBoundingClientRect().left)+'px','important');
-      else s.style.removeProperty('padding-left');
-    });
-  }
-  fit();[300,900,2100,4200].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);window.addEventListener('load',fit);
-})();
-
 /* side-by-side heading + text: align the tops of the capitals */
 (function(){
   function cap(e){var s=getComputedStyle(e),f=parseFloat(s.fontSize),l=parseFloat(s.lineHeight)||f*1.2;return l/2-0.35*f;}
