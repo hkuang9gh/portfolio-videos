@@ -85,3 +85,17 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   +'.constraints_section .constraints_item{background-color:#1a1a1a!important}';
   document.head.appendChild(st);
 })();
+/* whitelabel: title left, copy right, full-width before/after card below */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:992px){'
+  +'.whitelabel_section .whitelabel_split{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:calc(var(--fit-t) * 3.4)!important}'
+  +'.whitelabel_section .whitelabel_split-text{display:grid!important;grid-template-columns:38.8% minmax(0,1fr)!important;column-gap:2.96%!important;align-items:start!important;width:100%!important;max-width:none!important}'
+  +'.whitelabel_section .whitelabel_split-text>*{margin-top:0!important;max-width:none!important}'
+  +'.whitelabel_section .whitelabel_split-media{width:100%!important;max-width:none!important}'
+  +'.whitelabel_stage .whitelabel_item.is-ride{width:min(70%, calc(var(--fit-t) * 26))!important}'
+  +'.whitelabel_stage .whitelabel_screen-row{width:min(94%, calc(var(--fit-t) * 36))!important}'
+  +'}';
+  document.head.appendChild(st);
+  setTimeout(function(){window.dispatchEvent(new Event('resize'))},600);
+})();
