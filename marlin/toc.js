@@ -151,7 +151,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 })();
 /* two directions: mode tabbing loops, smaller, with leader-line callouts */
 (function(){
-  var base='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@95e79dfb854c7bfd5bbbd596ae62338d6a056b15/marlin/';
+  var base='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@090cea39a39fa1e9e2277ea4c3efbd988f6f0944/marlin/';
   var files={'direction-a-edge-v1':['direction-edge-modes',0],'direction-b-frame-v1':['direction-frame-modes',-5]};
   /* numbered callouts: [pill x, y, dot x] in viewBox units, one key per card */
   var marks=[[700,117,620],[160,193,242],[160,261,242]];
