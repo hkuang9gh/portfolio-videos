@@ -136,3 +136,8 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   st.textContent='@media (min-width:768px){html body .whitelabel_row .whitelabel_body,html body .whitelabel_row p,html body .change_layout>div:not(:first-child) p,html body .problem_layout.is-split>*:not(:first-child),html body .problem_layout.is-split>*:not(:first-child) p{max-width:none!important}}';
   document.head.appendChild(st);
 })();
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:768px){html body.toc-on .whitelabel_row .whitelabel_body.whitelabel_body{max-width:none!important}}';
+  document.head.appendChild(st);
+})();
