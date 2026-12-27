@@ -64,3 +64,17 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     document.head.appendChild(f);window.dispatchEvent(new Event('resize'))}
   if(document.readyState==='complete')setTimeout(run,200);else window.addEventListener('load',function(){setTimeout(run,200)});
 })();
+/* smaller whitelabel screens in a shorter box; final-designs reel text on the page grid */
+(function(){
+  var side='max(3.96vw, calc((100% - 1620px) / 2))';
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:992px){'
+  +'.whitelabel_stage .whitelabel_item.is-ride{width:54%!important}'
+  +'.whitelabel_stage .whitelabel_screen-row{width:75%!important}'
+  +'.reel_step{padding-right:'+side+'!important;padding-left:calc(100% - '+side+' - (100% - 2 * '+side+') * .388)!important}'
+  +'.reel_step-title{font-size:min(3vw, calc(3 * var(--fit-t)))!important}'
+  +'.reel_step-text{font-size:min(1.1vw, calc(1.1 * var(--fit-t)))!important}'
+  +'.reel_step-num{font-size:min(.85vw, calc(.85 * var(--fit-t)))!important}'
+  +'}';
+  document.head.appendChild(st);
+})();
