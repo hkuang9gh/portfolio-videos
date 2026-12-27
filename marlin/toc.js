@@ -115,10 +115,13 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1000);
 })();
-/* constraint cards sit close under the challenge box */
+/* overview reads as one column, cards follow it */
 (function(){
   var st=document.createElement('style');
-  st.textContent='html body.toc-on .toc-sec.challenge_constraints.challenge_constraints.challenge_constraints.challenge_constraints.challenge_constraints{padding-top:16px!important}'
+  st.textContent='html body.toc-on .toc-sec.challenge_constraints.challenge_constraints.challenge_constraints.challenge_constraints.challenge_constraints{padding-top:clamp(28px,2.5vw,48px)!important}'
+    +'body .expand_section+.whitelabel_section .whitelabel_row{display:block!important}'
+    +'body .expand_section+.whitelabel_section .whitelabel_row p{max-width:46em!important;margin:0 0 1.2em!important}'
+    +'body .expand_section+.whitelabel_section .whitelabel_row p:last-child{margin-bottom:0!important}'
     +'@media (min-width:992px){html body.toc-on .challenge_constraints .challenge_constraints-title{font-size:clamp(19px,1.15vw,22px)!important}html body.toc-on .challenge_constraints .challenge_constraints-text{font-size:clamp(15px,.9375vw,18px)!important}}';
   document.head.appendChild(st);
   setTimeout(function(){window.dispatchEvent(new Event('resize'))},1100);
