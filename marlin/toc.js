@@ -384,3 +384,12 @@ mpGo(function(){
   var f=document.fonts&&document.fonts.ready;
   Promise.race([f||Promise.resolve(),new Promise(function(r){setTimeout(r,600)})]).then(function(){setTimeout(function(){document.documentElement.classList.add('mp-ready')},30)});
 });
+
+/* Impact: three compact cards in one row, sized to their content */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:768px){html body .results_section.is-marlin .results_layout{grid-template-columns:repeat(3,minmax(0,1fr))!important;column-gap:1.2vw!important}}'+
+    '.results_section.is-marlin .results_card{min-height:0!important;justify-content:flex-start!important;row-gap:clamp(20px,2vw,32px);padding:clamp(20px,1.6vw,28px)!important}'+
+    '.results_section.is-marlin .results_stat{font-size:clamp(36px,2.8vw,52px)!important;line-height:1!important}';
+  document.head.appendChild(st);
+})();
