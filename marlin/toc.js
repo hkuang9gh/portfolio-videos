@@ -402,7 +402,7 @@ mpGo(function(){
     var items=row.querySelectorAll('.whitelabel_item');var set=items[1];if(!set)return;
     var c=set.cloneNode(true);c.setAttribute('data-confirm','1');
     var l=c.querySelector('.whitelabel_label');if(l)l.textContent='Confirmation';
-    var im=c.querySelector('img');if(im){im.removeAttribute('srcset');im.src=base+'screen-confirm-'+kind+'.png';im.alt='Marlin+ confirmation screen, '+(kind=='original'?'before: vendor stock':'after: whitelabel')}
+    var im=c.querySelector('img');if(im){im.removeAttribute('srcset');im.loading='eager';im.src=base+'screen-confirm-'+kind+'.png';im.alt='Marlin+ confirmation screen, '+(kind=='original'?'before: vendor stock':'after: whitelabel')}
     row.insertBefore(c,set);
   }
   function run(){
