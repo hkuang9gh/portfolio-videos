@@ -291,7 +291,7 @@ mpGo(init);
       });
     });
   }
-  [1200,2600,4600].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
+  [0,1200,2600,4600].forEach(function(t){setTimeout(fit,t)});window.addEventListener('resize',fit);
 })();
 
 /* Final Designs: text block centred in the right 40% of the width inside the page margins */
