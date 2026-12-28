@@ -1,4 +1,5 @@
 /* Marlin+ case study: side navigation after the before/after, content from 18vw */
+function mpGo(f){if(document.readyState==='complete')setTimeout(f,0);else document.addEventListener('DOMContentLoaded',function(){f()})}
 (function(){var st=document.createElement("style");st.textContent="\n@media (min-width:992px){\n  body.toc-on .toc-sec{box-shadow:0 2px 0 #1a1a1a;padding-left:var(--toc-start,18vw)!important;padding-right:3.96vw!important}\n}\n.constraints_section .whitelabel_inner>.w-script{position:absolute!important}\n.directions_frame{display:none!important}\n.toc_nav{position:fixed;left:3.96vw;top:38vh;z-index:20;display:flex;flex-direction:column;gap:.75vw;opacity:0;pointer-events:none;transition:opacity .25s;font-family:Figtree,sans-serif}\n.toc_nav.is-shown{opacity:1;pointer-events:auto}\n.toc_link{font-family:Figtree,sans-serif!important;color:#6f7278;font-size:max(12px,.82vw);line-height:1.3;text-decoration:none;transition:color .2s,font-size .2s}\n.toc_link:hover{color:#d4d4d4}\n.toc_link.is-active{color:#fff;font-size:max(14px,1.05vw);font-weight:600}\n@media (max-width:991px){.toc_nav{display:none}}\n";document.head.appendChild(st);})();
 (function(){
 function init(){
@@ -35,7 +36,7 @@ function init(){
   var intro=document.querySelector('.change_intro-copy p');if(intro)intro.textContent='Each change, before and after.';
   window.dispatchEvent(new Event('resize'));
 }
-if(document.readyState==='complete')setTimeout(init,100);else window.addEventListener('load',function(){setTimeout(init,100)});
+mpGo(init);
 })();
 
 /* no section list; content stops at 1620px wide, type stops at 111% of 16.8px per vw */
@@ -57,7 +58,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     [].slice.call(document.styleSheets).forEach(function(sh){var rs;try{rs=sh.cssRules}catch(e){return}walk(rs,out)});
     var f=document.createElement('style');f.textContent='@media (min-width:992px){'+out.join('')+'}';
     document.head.appendChild(f);window.dispatchEvent(new Event('resize'))}
-  if(document.readyState==='complete')setTimeout(run,200);else window.addEventListener('load',function(){setTimeout(run,200)});
+  mpGo(run);
 })();
 /* smaller whitelabel screens in a shorter box; final-designs reel text on the page grid */
 (function(){
@@ -254,7 +255,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     if(bottom)set(g,g.getBoundingClientRect().top-bottom,target);
   }
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(run,150)});
-  [300,900,2100,4200].forEach(function(ms){setTimeout(run,ms)});
+  [0,300,900,2100,4200].forEach(function(ms){setTimeout(run,ms)});
 })();
 
 /* research rows start closed */
@@ -349,7 +350,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     box.innerHTML='<svg viewBox="459.5 167.75 990 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Display: 2.0 inch diagonal, 320 by 170 pixels, 44.9 by 23.8 millimetres, 181 ppi" style="position:absolute;left:3%;top:0;width:94%;height:100%;display:block">'+s+'</svg>';
     box.style.overflow='hidden';if(getComputedStyle(box).position==='static')box.style.position='relative';
   }
-  if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300)});
+  mpGo(run);
 })();
 
 /* Remote render in the Remote box */
@@ -376,3 +377,9 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   var raf=0;function tick(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;paint()})}
   paint();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);addEventListener('load',paint)})();
 
+
+/* reveal the page only once the overrides above have been applied, so nothing repaints in front of the reader */
+mpGo(function(){
+  var f=document.fonts&&document.fonts.ready;
+  Promise.race([f||Promise.resolve(),new Promise(function(r){setTimeout(r,600)})]).then(function(){setTimeout(function(){document.documentElement.classList.add('mp-ready')},30)});
+});
