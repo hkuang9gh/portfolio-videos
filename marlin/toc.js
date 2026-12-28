@@ -436,6 +436,7 @@ mpGo(function(){
   S+' .whitelabel_figure,'+S+' .ba_compare{width:100%!important;height:auto!important}'+
   T+'.whitelabel_stage{display:grid!important;grid-template-columns:minmax(0,26fr) minmax(0,40fr) minmax(0,26fr)!important;grid-template-rows:auto auto!important;column-gap:clamp(40px,3.6vw,68px)!important;row-gap:clamp(36px,3.2vw,60px)!important;align-items:center!important;justify-items:stretch!important;height:auto!important;min-height:0!important;padding:clamp(64px,4.6vw,88px) clamp(24px,3vw,56px)!important}'+
   T+' .whitelabel_screen-row{display:contents!important}'+
+  T+' .whitelabel_label{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}'+
   T+' .whitelabel_item.whitelabel_item.whitelabel_item{width:100%!important;flex:none!important;margin:0!important}'+
   T+' .whitelabel_item.is-ride{grid-column:2!important;grid-row:1/3!important}'+
   T+' .whitelabel_screen-row .whitelabel_item:nth-child(1){grid-column:1!important;grid-row:1/3!important}'+
