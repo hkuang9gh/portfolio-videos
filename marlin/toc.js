@@ -396,17 +396,17 @@ mpGo(function(){
 
 /* one screen frame for every flat screen: equal padding and corner radius, neutral bezel */
 (function(){
-  var f='var(--mf)',c='#3a3a3c';
+  var f='var(--mf)',c='#2c2c2f',r='calc(var(--mf) - 2px)',hl='0 0 0 1px #404044';
   var st=document.createElement('style');
-  st.textContent=':root{--mf:clamp(8px,.78vw,14px)}'+
+  st.textContent=':root{--mf:clamp(8px,.67vw,12px)}'+
   /* two directions (the callout coordinates stay put: the frame grows outward) */
-  'html body .dir-annot video{box-sizing:border-box;padding:'+f+';background:'+c+';border-radius:'+f+'}'+
+  'html body .dir-annot video{box-sizing:border-box;padding:'+f+';background:'+c+';border-radius:'+r+';box-shadow:inset 0 1px 0 rgba(255,255,255,.12),'+hl+'}'+
   '@media (min-width:992px){html body .dir-annot video{left:calc(18.454% - '+f+');top:calc(16.875% - '+f+');width:calc(63.09% + 2 * '+f+')}html body .directions figure.has-annot{border-radius:'+f+'!important}}'+
   /* constraint cards */
   'html body .constraints_item{border-radius:'+f+'!important;padding:clamp(14px,1.28vw,25px) clamp(18px,1.67vw,32px) clamp(18px,1.67vw,32px)!important}'+'html body .constraints_item .constraints_item-body{margin-bottom:clamp(14px,1.3vw,25px)!important}'+
-  'html body .constraints_item .cs-wl,html body .constraints_item svg.cs-screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important;background-color:#111;background-clip:padding-box}'+
+  'html body .constraints_item .cs-wl,html body .constraints_item svg.cs-screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+r+'!important;box-shadow:'+hl+';background-color:#111;background-clip:padding-box}'+
   'html body .constraints_item .cs-wl svg.cs-screen{border:0!important;border-radius:0!important;background:transparent}'+
-  'html body .whitelabel_stage .whitelabel_screen{border:'+f+' solid '+c+'!important;border-radius:'+f+'!important}';
+  'html body .whitelabel_stage .whitelabel_screen{border:'+f+' solid '+c+'!important;border-radius:'+r+'!important;box-shadow:'+hl+'}';
   /* whitelabel before/after: title and copy in the 40/60 row, slider full width under it */
   var S='html body .whitelabel_split:has(.ba_compare)',T=S+' .whitelabel_stage';
   st.textContent+='@media (min-width:768px){'+
