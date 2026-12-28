@@ -361,14 +361,14 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 
 /* Remote render in the Remote box */
 (function(){
-  var IMG='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@0c4b6d7f0cb24c7fe605fb0d5d3c354fddd43471/marlin/remote-k31-v2.webp';
+  var IMG='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@73f68a2ba60923308e9984885fbc4a8f004d5e6b/marlin/remote-k31-v3.webp';
   function run(){
     var n=Array.prototype.find.call(document.querySelectorAll('div,p,span'),function(e){return !e.children.length&&e.textContent.trim()==='Remote';});
     if(!n)return;
     var box=n.closest('.overview-grid_item')||n.parentElement;
     if(getComputedStyle(box).position==='static')box.style.position='relative';
     box.style.overflow='hidden';
-    box.innerHTML='<img src="'+IMG+'" alt="Handlebar remote with plus, power and minus buttons" style="position:absolute;left:8%;top:10%;width:84%;height:80%;max-width:none;object-fit:contain">';
+    box.innerHTML='<img src="'+IMG+'" alt="Handlebar remote with plus, power and minus buttons" style="position:absolute;left:8%;top:15%;width:84%;height:70%;max-width:none;object-fit:contain">';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
