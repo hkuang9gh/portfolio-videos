@@ -398,7 +398,7 @@ mpGo(function(){
 (function(){
   var f='var(--mf)',c='#3a3a3c';
   var st=document.createElement('style');
-  st.textContent=':root{--mf:clamp(10px,.9375vw,18px)}'+
+  st.textContent=':root{--mf:clamp(8px,.78vw,14px)}'+
   /* two directions (the callout coordinates stay put: the frame grows outward) */
   'html body .dir-annot video{box-sizing:border-box;padding:'+f+';background:'+c+';border-radius:'+f+'}'+
   '@media (min-width:992px){html body .dir-annot video{left:calc(18.454% - '+f+');top:calc(16.875% - '+f+');width:calc(63.09% + 2 * '+f+')}html body .directions figure.has-annot{border-radius:'+f+'!important}}'+
