@@ -394,6 +394,23 @@ mpGo(function(){
   document.head.appendChild(st);
 })();
 
+/* confirmation screen: one more before/after item in the right column, cloned from the settings item */
+(function(){
+  var base='https://fastly.jsdelivr.net/gh/hkuang9gh/portfolio-videos@df1d8f4e5292c3565223b66431b7634d21da2f1d/marlin/';
+  function add(stage,kind){
+    var row=stage.querySelector('.whitelabel_screen-row');if(!row||row.querySelector('[data-confirm]'))return;
+    var items=row.querySelectorAll('.whitelabel_item');var set=items[1];if(!set)return;
+    var c=set.cloneNode(true);c.setAttribute('data-confirm','1');
+    var l=c.querySelector('.whitelabel_label');if(l)l.textContent='Confirmation';
+    var im=c.querySelector('img');if(im){im.removeAttribute('srcset');im.src=base+'screen-confirm-'+kind+'.png';im.alt='Marlin+ confirmation screen, '+(kind=='original'?'before: vendor stock':'after: whitelabel')}
+    row.insertBefore(c,set);
+  }
+  function run(){
+    document.querySelectorAll('.ba_compare > .whitelabel_stage').forEach(function(s){add(s,'whitelabel')});
+    document.querySelectorAll('.ba_compare-before .whitelabel_stage').forEach(function(s){add(s,'original')});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
 /* one screen frame for every flat screen: equal padding and corner radius, neutral bezel */
 (function(){
   var f='var(--mf)',c='#2c2c2f',r='calc(var(--mf) - 2px)',hl='0 0 0 1px #404044';
@@ -417,11 +434,13 @@ mpGo(function(){
   'html body.toc-on .whitelabel_split:has(.ba_compare) .whitelabel_body.whitelabel_body,html body.toc-on .whitelabel_split:has(.ba_compare) .whitelabel_copy{max-width:none!important;width:100%!important}'+
   S+' .whitelabel_split-media{grid-column:1/-1;grid-row:2;min-width:0}'+
   S+' .whitelabel_figure,'+S+' .ba_compare{width:100%!important;height:auto!important}'+
-  T+'.whitelabel_stage{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;column-gap:2.5%!important;height:auto!important;min-height:0!important;padding:clamp(88px,7.4vw,136px) 24px!important}'+
+  T+'.whitelabel_stage{display:grid!important;grid-template-columns:minmax(0,26fr) minmax(0,40fr) minmax(0,26fr)!important;grid-template-rows:auto auto!important;column-gap:clamp(40px,3.6vw,68px)!important;row-gap:clamp(36px,3.2vw,60px)!important;align-items:center!important;justify-items:stretch!important;height:auto!important;min-height:0!important;padding:clamp(64px,4.6vw,88px) clamp(24px,3vw,56px)!important}'+
   T+' .whitelabel_screen-row{display:contents!important}'+
-  T+' .whitelabel_item.whitelabel_item.whitelabel_item{width:24%!important;flex:0 0 24%!important;margin:0!important;order:3}'+
-  T+' .whitelabel_item.whitelabel_item.is-ride{width:40%!important;flex-basis:40%!important;order:2}'+
-  T+' .whitelabel_screen-row .whitelabel_item:first-child{order:1}'+
+  T+' .whitelabel_item.whitelabel_item.whitelabel_item{width:100%!important;flex:none!important;margin:0!important}'+
+  T+' .whitelabel_item.is-ride{grid-column:2!important;grid-row:1/3!important}'+
+  T+' .whitelabel_screen-row .whitelabel_item:nth-child(1){grid-column:1!important;grid-row:1/3!important}'+
+  T+' .whitelabel_screen-row .whitelabel_item:nth-child(2){grid-column:3!important;grid-row:1!important}'+
+  T+' .whitelabel_screen-row .whitelabel_item:nth-child(3){grid-column:3!important;grid-row:2!important}'+
   '}'+
   /* the frame grows outward, so the screen inside keeps its full 320x170 shape */
   T+' .whitelabel_screen.whitelabel_screen{box-sizing:content-box!important;width:calc(100% - 2 * var(--mf))!important;height:auto!important;border-width:var(--mf)!important;margin-left:0!important;margin-right:0!important}'+
