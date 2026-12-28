@@ -394,3 +394,22 @@ mpGo(function(){
     '.results_section.is-marlin .results_stat{font-size:clamp(36px,2.8vw,52px)!important;line-height:1!important}';
   document.head.appendChild(st);
 })();
+
+/* one screen frame for every flat screen: equal padding and corner radius, neutral bezel */
+(function(){
+  var f='var(--mf)',c='#3a3a3c';
+  var st=document.createElement('style');
+  st.textContent=':root{--mf:clamp(10px,.9375vw,18px)}'+
+  /* two directions (the callout coordinates stay put: the frame grows outward) */
+  'html body .dir-annot video{box-sizing:border-box;padding:'+f+';background:'+c+';border-radius:'+f+'}'+
+  '@media (min-width:992px){html body .dir-annot video{left:calc(18.454% - '+f+');top:calc(16.875% - '+f+');width:calc(63.09% + 2 * '+f+')}html body .directions figure.has-annot{border-radius:'+f+'!important}}'+
+  /* constraint cards */
+  'html body .constraints_item{border-radius:'+f+'!important}'+
+  'html body .constraints_item .cs-wl,html body .constraints_item svg.cs-screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important;background-color:#111;background-clip:padding-box}'+
+  'html body .constraints_item .cs-wl svg.cs-screen{border:0!important;border-radius:0!important}'+
+  /* whitelabel before/after: both layers share the geometry; widths trimmed so the stage height holds */
+  'html body .whitelabel_stage .whitelabel_screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important}'+
+  'html body .whitelabel_stage .whitelabel_item.is-half .whitelabel_screen{border-width:calc('+f+' * .67)!important}'+
+  '@media (min-width:768px){html body .whitelabel_stage .whitelabel_item.is-ride{width:50%!important}html body .whitelabel_stage .whitelabel_screen-row{width:70%!important}}';
+  document.head.appendChild(st);
+})();
