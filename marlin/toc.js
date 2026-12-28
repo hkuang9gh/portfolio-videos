@@ -428,3 +428,10 @@ mpGo(function(){
   T+' .whitelabel_screen>.w-embed{width:100%!important;height:100%!important;flex:1 1 auto}';
   document.head.appendChild(st);
 })();
+
+/* "What I changed" intro runs to the right page margin like the other right-hand columns */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:768px){html body .change_intro-copy,html body .change_intro-copy .change_intro-body{max-width:none!important;width:100%!important}}';
+  document.head.appendChild(st);
+})();
