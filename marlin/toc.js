@@ -100,7 +100,7 @@ mpGo(init);
     +'{background-color:#232323!important;background-image:none!important}'
     +sel('.media_ph, .whitelabel_stage, .proposal_media, .system_viewer-media')
     +'{background-color:#1b1e24!important;background-image:radial-gradient(ellipse at 50% 40%,#2c3037 0%,#1b1e24 60%,#15171b 100%)!important;color:#888!important}'
-    +sel('.overview-grid_item')+'{background-color:#151515!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'160\'><filter id=\'n\'><feTurbulence type=\'fractalNoise\' baseFrequency=\'.9\' numOctaves=\'2\' stitchTiles=\'stitch\'/><feColorMatrix values=\'0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0\'/></filter><rect width=\'160\' height=\'160\' filter=\'url(%23n)\'/></svg>"),linear-gradient(180deg,#3f3f3f 0%,#151515 100%)!important}'
+    +sel('.overview-grid_item')+'{background-color:#1f2329!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;background-image:url("data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'160\' height=\'160\'><filter id=\'n\'><feTurbulence type=\'fractalNoise\' baseFrequency=\'.9\' numOctaves=\'2\' stitchTiles=\'stitch\'/><feColorMatrix values=\'0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .04 0\'/></filter><rect width=\'160\' height=\'160\' filter=\'url(%23n)\'/></svg>"),linear-gradient(180deg,#434a56 0%,#1f2329 100%)!important}'
     +sel('.whitelabel_stage')+'{padding:24px!important;justify-content:center!important;align-items:center!important}'
     +'@media (min-width:992px){'
     +sel('.whitelabel_body, .overview_group-title, .overview_group-text, .reel_step-text.reel_step-text, .problem_section p, .objectives_section p, .rs-b p')
