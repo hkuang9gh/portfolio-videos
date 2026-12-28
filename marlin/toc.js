@@ -154,7 +154,7 @@ mpGo(init);
   var base='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@090cea39a39fa1e9e2277ea4c3efbd988f6f0944/marlin/';
   var files={'direction-a-edge-v1':['direction-edge-modes',0],'direction-b-frame-v1':['direction-frame-modes',-5]};
   /* numbered callouts: [pill x, y, dot x] in viewBox units, one key per card */
-  var marks=[[700,117,620],[160,193,242],[160,261,242]];
+  var marks=[[160,117,244],[160,193,242],[160,261,242]];
   var keys=['20px minimum text','Shortest value: 0 W','Longest label and value'];
   var st=document.createElement('style');
   st.textContent='.directions figure.has-annot>img{display:none!important}.dir-annot{position:relative;width:100%;font-family:Figtree,sans-serif}.dir-annot video{display:block;width:100%;height:auto}.dir-annot svg{display:none}.dir-key{display:none}@media (min-width:992px){.dir-annot{aspect-ratio:634/320}.dir-annot video{position:absolute;left:18.454%;top:16.875%;width:63.09%}.dir-annot svg{display:block;position:absolute;inset:0;width:100%;height:100%;font-size:13.5px;font-weight:700}.dir-key{display:block;position:absolute;left:16px;bottom:6px;z-index:2;margin:0;padding:0;list-style:none;font:500 clamp(15px,.9375vw,18px)/1.2 Figtree,sans-serif;color:#d6d6d6}.dir-key li{display:flex;align-items:center;gap:10px;margin:0 0 10px}.dir-key b{display:flex;align-items:center;justify-content:center;width:32px;height:23px;border-radius:12px;background:#ff2d55;color:#fff;font-size:13px;font-weight:700}}@media (min-width:992px) and (max-width:1399px){.dir-key{position:relative!important;left:auto!important;bottom:auto!important;margin-top:6px!important}}.directions figure.has-annot{position:relative}.directions figure.has-annot>figcaption{display:none!important}.dir-tag{position:absolute;top:16px;left:16px;z-index:2;padding:7px 14px;border-radius:999px;background:#111;color:#fff;font:700 clamp(12px,.825vw,16px)/1 Figtree,sans-serif;letter-spacing:.048em;text-transform:uppercase}';
@@ -175,7 +175,7 @@ mpGo(init);
     var img=f.querySelector('img');if(!img)return;
     var key=Object.keys(files).filter(function(k){return img.src.indexOf(k)>-1})[0];if(!key)return;
     var name=files[key][0],d=files[key][1],h='';
-    marks.forEach(function(m,i){var x=m[0],y=m[1],to=m[2]+(i?d:0),from=to>x?x+14:x-14;h+='<path d="M'+from+' '+y+'H'+to+'" stroke="#ff2d55" fill="none"/><circle cx="'+to+'" cy="'+y+'" r="3" fill="#ff2d55"/><rect x="'+(x-14)+'" y="'+(y-10)+'" width="28" height="20" rx="10" fill="#ff2d55"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" fill="#fff">'+(i+1)+'</text>'});
+    marks.forEach(function(m,i){var x=m[0],y=m[1],to=m[2]+d,from=to>x?x+14:x-14;h+='<path d="M'+from+' '+y+'H'+to+'" stroke="#ff2d55" fill="none"/><circle cx="'+to+'" cy="'+y+'" r="3" fill="#ff2d55"/><rect x="'+(x-14)+'" y="'+(y-10)+'" width="28" height="20" rx="10" fill="#ff2d55"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" fill="#fff">'+(i+1)+'</text>'});
     var w=document.createElement('div');w.className='dir-annot';
     var v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='none';v.poster=base+name+'.jpg';v.src=base+name+'.mp4';
     v.setAttribute('aria-label',img.alt+'. Cycles through ECO, MID, HIGH and OFF. Callouts: 20px minimum text, shortest value 0 W, longest label and value Calories 9999 kcal.');
@@ -452,5 +452,16 @@ mpGo(function(){
 (function(){
   var st=document.createElement('style');
   st.textContent='@media (min-width:768px){html body .change_intro-copy.change_intro-copy.change_intro-copy,html body .change_intro-copy.change_intro-copy .change_intro-body.change_intro-body.change_intro-body{max-width:none!important;width:100%!important}}';
+  document.head.appendChild(st);
+})();
+
+/* two directions: soft rim around each screen, legend centered underneath */
+(function(){
+  var st=document.createElement('style');
+  st.textContent=':root{--rim:clamp(3px,.26vw,5px);--rimpad:clamp(5px,.42vw,8px);--rimall:calc(var(--rim) + var(--rimpad))}'+
+  'html body .directions .dir-annot video.dir-annot-v,html body .directions .dir-annot video{box-sizing:border-box;border:var(--rim) solid #3a3a3d;padding:var(--rimpad);background:#000;border-radius:clamp(12px,.94vw,18px);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 44px rgba(0,0,0,.28)}'+
+  '@media (min-width:992px){html body .directions .dir-annot video{left:calc(18.454% - var(--rimall));top:calc(16.875% - var(--rimall));width:calc(63.09% + 2 * var(--rimall))}'+
+  'html body .directions figure.has-annot .dir-key.dir-key{display:flex!important;position:static!important;flex-wrap:wrap;justify-content:center;gap:12px clamp(20px,1.875vw,36px);margin:0!important;padding:0 16px clamp(24px,2.1vw,40px);font-size:clamp(13px,.83vw,16px)}'+
+  'html body .directions figure.has-annot .dir-key li{margin:0}}';
   document.head.appendChild(st);
 })();
