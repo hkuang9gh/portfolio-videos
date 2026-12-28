@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · One device + tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+</helmet>
+<div style="width:1280px;height:700px;box-sizing:border-box;padding:48px 80px;background:#000;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start;height:96px">
+<h2 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;color:#fff">A whitelabel first.</h2>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#d4d4d4">Following the first vendor meeting on 6/29, which put UI due within a week and broke our timeline, my first response was a whitelabel version. I was unsure it would be approved, but the step mattered.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px">
+<div style="position:relative;width:536px;height:402px;box-sizing:border-box;background:#0d0d0d;border:1px solid #262626;border-radius:16px;overflow:hidden"><div style="position:absolute;left:20px;top:16px;font-size:14px;font-weight:600;color:#d4d4d4">Before · GOBAO stock</div><sc-if value="{{ tab0 }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:72.0px;top:52.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;"><div style="width:368.0px;height:195.5px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(1.15);transform-origin:0 0"><dc-import name="ScreenOrig" mode="{{ mode }}" hint-size="320px,170px"></dc-import></div></div></div></sc-if><sc-if value="{{ tab1 }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:72.0px;top:52.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;"><div style="width:368.0px;height:195.5px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(1.15);transform-origin:0 0"><dc-import name="Screen" screen="settings" hint-size="320px,170px"></dc-import></div></div></div></sc-if><sc-if value="{{ tab2 }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:72.0px;top:52.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;"><div style="width:368.0px;height:195.5px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(1.15);transform-origin:0 0"><dc-import name="Screen" screen="passcode" hint-size="320px,170px"></dc-import></div></div></div></sc-if><div style="position:absolute;left:20px;top:289.5px;width:494px;display:flex;gap:12px"><sc-for list="{{ items }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="flex:1;display:flex;flex-direction:column;gap:8px;color:{{ t.color }};font-size:14px;font-weight:600"><span style="height:2px;background:#262626;display:block"><span style="{{ t.bar }};display:block"></span></span><span>{{ t.label }}</span></button></sc-for></div></div><div style="position:relative;width:536px;height:402px;box-sizing:border-box;background:#0d0d0d;border:1px solid #262626;border-radius:16px;overflow:hidden"><div style="position:absolute;left:20px;top:16px;font-size:14px;font-weight:600;color:#d4d4d4">After · whitelabel</div><sc-if value="{{ tab0 }}" hint-placeholder-val="{{ true }}"><div style="position:absolute;left:72.0px;top:52.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;"><div style="width:368.0px;height:195.5px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(1.15);transform-origin:0 0"><dc-import name="ScreenNew" mode="{{ mode }}" hint-size="320px,170px"></dc-import></div></div></div></sc-if><sc-if value="{{ tab1 }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:72.0px;top:52.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;"><div style="width:368.0px;height:195.5px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(1.15);transform-origin:0 0"><dc-import name="Screen" screen="settings" hint-size="320px,170px"></dc-import></div></div></div></sc-if><sc-if value="{{ tab2 }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:72.0px;top:52.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;"><div style="width:368.0px;height:195.5px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(1.15);transform-origin:0 0"><dc-import name="Screen" screen="passcode" hint-size="320px,170px"></dc-import></div></div></div></sc-if><div style="position:absolute;left:20px;top:289.5px;width:494px;display:flex;gap:12px"><sc-for list="{{ items }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" style="flex:1;display:flex;flex-direction:column;gap:8px;color:{{ t.color }};font-size:14px;font-weight:600"><span style="height:2px;background:#262626;display:block"><span style="{{ t.bar }};display:block"></span></span><span>{{ t.label }}</span></button></sc-for></div></div>
+</div>
+<div style="font-size:13px;color:#737373">One large device per box. Ride, settings and passcode cycle every ~4s, and both boxes always show the same screen so the comparison holds. Click a tab to jump.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+class Component extends DCLogic {
+get keys() { return ["off", "eco", "tour", "turbo"]; }
+get st() { const s = this.state || {}; return { t: s.t ?? 0 }; }
+componentDidMount() { this._t = setInterval(() => this.setState({ t: this.st.t + 1 }), 80); }
+componentWillUnmount() { clearInterval(this._t); }
+renderVals() {
+const { t } = this.st;
+const mode = this.keys[Math.floor(t / 12) % 4];
+const tab = Math.floor(t / 48) % 3;
+const labels = ["Ride screen", "Settings", "Passcode"];
+const items = labels.map((label, k) => { const active = k === tab; return { label, color: active ? "#ffffff" : "#a3a3a3", bar: "height:2px;background:#fff;width:" + (active ? ((t % 48) / 48) * 100 : 0) + "%", pick: () => this.setState({ t: k * 48 }) }; });
+return { mode, items, tab0: tab === 0, tab1: tab === 1, tab2: tab === 2 };
+}
+}
+</script>
+</body>
+</html>

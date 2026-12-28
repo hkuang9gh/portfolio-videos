@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Cascade</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
+</helmet>
+<div style="width:1280px;height:700px;box-sizing:border-box;padding:48px 80px;background:#000;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;gap:36px">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;align-items:start;height:96px">
+<h2 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;color:#fff">A whitelabel first.</h2>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#d4d4d4">Following the first vendor meeting on 6/29, which put UI due within a week and broke our timeline, my first response was a whitelabel version. I was unsure it would be approved, but the step mattered.</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px">
+<div style="position:relative;width:536px;height:402px;box-sizing:border-box;background:#0d0d0d;border:1px solid #262626;border-radius:16px;overflow:hidden"><div style="position:absolute;left:20px;top:16px;font-size:14px;font-weight:600;color:#d4d4d4">Before · GOBAO stock</div><div style="position:absolute;left:20.0px;top:48.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.6);"><div style="width:249.6px;height:132.6px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(0.78);transform-origin:0 0"><dc-import name="ScreenOrig" mode="{{ mode }}" hint-size="320px,170px"></dc-import></div></div></div><div style="position:absolute;left:131.2px;top:138.7px;z-index:2;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.6);"><div style="width:249.6px;height:132.6px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(0.78);transform-origin:0 0"><dc-import name="Screen" screen="settings" hint-size="320px,170px"></dc-import></div></div></div><div style="position:absolute;left:242.4px;top:229.4px;z-index:3;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.6);"><div style="width:249.6px;height:132.6px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(0.78);transform-origin:0 0"><dc-import name="Screen" screen="passcode" hint-size="320px,170px"></dc-import></div></div></div></div><div style="position:relative;width:536px;height:402px;box-sizing:border-box;background:#0d0d0d;border:1px solid #262626;border-radius:16px;overflow:hidden"><div style="position:absolute;left:20px;top:16px;font-size:14px;font-weight:600;color:#d4d4d4">After · whitelabel</div><div style="position:absolute;left:20.0px;top:48.0px;z-index:1;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.6);"><div style="width:249.6px;height:132.6px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(0.78);transform-origin:0 0"><dc-import name="ScreenNew" mode="{{ mode }}" hint-size="320px,170px"></dc-import></div></div></div><div style="position:absolute;left:131.2px;top:138.7px;z-index:2;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.6);"><div style="width:249.6px;height:132.6px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(0.78);transform-origin:0 0"><dc-import name="Screen" screen="settings" hint-size="320px,170px"></dc-import></div></div></div><div style="position:absolute;left:242.4px;top:229.4px;z-index:3;background:#1a1a1a;border:3px solid #2a2a2a;border-radius:12px;padding:8px;box-shadow:0 10px 24px rgba(0,0,0,.6);"><div style="width:249.6px;height:132.6px;overflow:hidden;border-radius:5px"><div style="width:320px;height:170px;transform:scale(0.78);transform-origin:0 0"><dc-import name="Screen" screen="passcode" hint-size="320px,170px"></dc-import></div></div></div></div>
+</div>
+<div style="font-size:13px;color:#737373">Three devices at one scale, overlapped on a diagonal. Reads as one set. Back screens only show a corner, so the ride screen is the one that cycles.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":700}}'>
+class Component extends DCLogic {
+get keys() { return ["off", "eco", "tour", "turbo"]; }
+get st() { const s = this.state || {}; return { t: s.t ?? 0 }; }
+componentDidMount() { this._t = setInterval(() => this.setState({ t: this.st.t + 1 }), 80); }
+componentWillUnmount() { clearInterval(this._t); }
+renderVals() {
+const { t } = this.st;
+const mode = this.keys[Math.floor(t / 12) % 4];
+return { mode };
+}
+}
+</script>
+</body>
+</html>

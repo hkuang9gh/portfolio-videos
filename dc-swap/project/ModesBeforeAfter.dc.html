@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before and after: assist modes autoplay</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.dot{animation:pulse 1.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+</style>
+</helmet>
+<div style="width:1280px;height:680px;box-sizing:border-box;padding:80px;background:#000;font-family:Figtree,system-ui,sans-serif;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;color:#d4d4d4">
+<h1 style="margin:0;font-size:32px;font-weight:600;letter-spacing:-.02em;color:#fff">Same modes, before and after.</h1>
+<span style="display:flex;align-items:center;gap:8px;font-size:13px"><i class="dot" style="width:8px;height:8px;border-radius:4px;background:{{ dotColor }};display:block"></i>{{ chip }}<button onClick="{{ toggle }}" style="margin-left:12px;text-decoration:underline">{{ toggleLabel }}</button></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px">
+<div style="background:#0d0d0d;border:1px solid #262626;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<div style="width:100%;font-size:14px;font-weight:600;color:#d4d4d4">Before · GOBAO stock</div>
+<div style="background:#1a1a1a;border:3px solid #2a2a2a;border-radius:14px;padding:14px"><div style="width:416px;height:221px;overflow:hidden;border-radius:6px"><div style="width:320px;height:170px;transform:scale(1.3);transform-origin:0 0"><dc-import name="ScreenOrig" mode="{{ mode }}" hint-size="320px,170px"></dc-import></div></div></div>
+</div>
+<div style="background:#0d0d0d;border:1px solid #262626;border-radius:16px;padding:28px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<div style="width:100%;font-size:14px;font-weight:600;color:#d4d4d4">After · whitelabel</div>
+<div style="background:#1a1a1a;border:3px solid #2a2a2a;border-radius:14px;padding:14px"><div style="width:416px;height:221px;overflow:hidden;border-radius:6px"><div style="width:320px;height:170px;transform:scale(1.3);transform-origin:0 0"><dc-import name="ScreenNew" mode="{{ mode }}" hint-size="320px,170px"></dc-import></div></div></div>
+</div>
+</div>
+<div style="display:flex;gap:12px">
+<sc-for list="{{ items }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.pick }}" style="flex:1;display:flex;flex-direction:column;gap:10px;color:{{ t.color }};font-size:15px;font-weight:600">
+<span style="height:2px;background:#262626;display:block"><span style="{{ t.bar }};display:block"></span></span>
+<span>{{ t.label }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":680}}'>
+class Component extends DCLogic {
+get keys() { return ["off", "eco", "tour", "turbo"]; }
+get labels() { return ["Off", "Eco", "Tour / Mid", "Turbo"]; }
+get st() { const s = this.state || {}; return { i: s.i ?? 0, auto: s.auto ?? true, p: s.p ?? 0 }; }
+componentDidMount() {
+this._t = setInterval(() => {
+const { i, auto, p } = this.st;
+if (!auto) return;
+if (p + 3.2 >= 100) { this.setState({ i: (i + 1) % 4, p: 0 }); } else { this.setState({ p: p + 3.2 }); }
+}, 80);
+}
+componentWillUnmount() { clearInterval(this._t); }
+renderVals() {
+const { i, auto, p } = this.st;
+const items = this.labels.map((label, k) => {
+const active = k === i;
+const fill = active ? (auto ? p : 100) : 0;
+return { label, color: active ? "#ffffff" : "#a3a3a3", bar: "height:2px;background:#fff;width:" + fill + "%", pick: () => this.setState({ i: k, p: 0 }) };
+});
+return { mode: this.keys[i], items, chip: auto ? "Autoplaying" : "Paused", toggleLabel: auto ? "Pause" : "Play", toggle: () => this.setState({ auto: !auto, p: 0 }), dotColor: auto ? "#22c55e" : "#a3a3a3" };
+}
+}
+</script>
+</body>
+</html>
