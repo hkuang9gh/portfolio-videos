@@ -336,3 +336,25 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 
 /* "What I changed": no impact stats under the image pairs */
 (function(){var s=document.createElement('style');s.textContent='.change_section .change_impact,.change_pair .change_impact{display:none!important}';document.head.appendChild(s);})();
+
+/* Screen spec in the Device box: device frame, side measurements, diagonal */
+(function(){
+  var IMG='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@d7989e97a2a5ac10f5bd33170143086e3b89be90/marlin/device-body-v1.png';
+  function t(x,y,s,size,fill,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'" fill="'+(fill||'#fff')+'" style="font-family:Figtree,sans-serif;font-size:'+size+'px;font-weight:500">'+s+'</text>'}
+  function p(d,c,w,x){return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" '+(x||'')+'/>'}
+  function run(){
+    var label=[].slice.call(document.querySelectorAll('body *')).filter(function(e){return !e.children.length&&e.textContent.trim()==='Device'})[0];
+    if(!label)return;
+    var box=label.parentElement;
+    var s='<image href="'+IMG+'" x="552" y="96" width="720" height="670"/>';
+    /* width, under the device */
+    s+=p('M700 712V822M1209 712V822','#6a6a6a',1.5,'stroke-dasharray="4 5"')+p('M700 808H845M1064 808H1209M700 796v24M1209 796v24','#9a9a9a',2)+t(954,816,'320 px \u00b7 44.9 mm',24);
+    /* height, right of the device */
+    s+=p('M1216 432H1346M1216 705H1346','#6a6a6a',1.5,'stroke-dasharray="4 5"')+p('M1332 432V528M1332 612V705M1320 432h24M1320 705h24','#9a9a9a',2)+t(1332,567,'170 px',24)+t(1332,597,'23.8 mm',20,'#9a9a9a');
+    /* diagonal and size */
+    s+=p('M700 705L870 614M1039 523L1209 432','#fff',2)+t(954,576,'2.0\u2033',56)+t(954,608,'181 ppi',20,'#9a9a9a');
+    box.innerHTML='<svg viewBox="462 60 990 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Display: 2.0 inch diagonal, 320 by 170 pixels, 44.9 by 23.8 millimetres, 181 ppi" style="position:absolute;left:3%;top:3%;width:94%;height:94%;display:block">'+s+'</svg>';
+    if(getComputedStyle(box).position==='static')box.style.position='relative';
+  }
+  if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300)});
+})();
