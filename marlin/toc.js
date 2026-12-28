@@ -363,3 +363,6 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+// Cover the sub-pixel seam above "Final Designs" (the video behind showed through as a thin line).
+(function(){var st=document.createElement('style');st.textContent='html body .reel_track{box-shadow:0 -2px 0 0 #080808,inset 0 3px 0 0 #080808}';document.head.appendChild(st)})();
