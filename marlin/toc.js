@@ -367,5 +367,12 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 })();
 
 // Cover the sub-pixel seam above "Final Designs" (the video behind showed through as a thin line).
-(function(){var st=document.createElement('style');st.textContent='html body .reel_track{box-shadow:0 -2px 0 0 #080808,inset 0 3px 0 0 #080808}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');document.head.appendChild(st);
+  // seam cover takes the colour of the section above, so it never shows as a dark bar
+  function paint(){var t=document.querySelector('.reel_track');if(!t)return;var p=t.previousElementSibling,c='';
+    while(p&&(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')){c=getComputedStyle(p).backgroundColor;p=p.previousElementSibling}
+    if(!c||c==='rgba(0, 0, 0, 0)')c='#1a1a1a';
+    st.textContent='html body .reel_track{box-shadow:0 -2px 0 0 '+c+',inset 0 3px 0 0 '+c+'}'}
+  var raf=0;function tick(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;paint()})}
+  paint();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);addEventListener('load',paint)})();
 
