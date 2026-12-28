@@ -356,7 +356,7 @@ mpGo(init);
 
 /* Remote render in the Remote box */
 (function(){
-  var IMG='https://fastly.jsdelivr.net/gh/hkuang9gh/portfolio-videos@9b1e9eeb45455e58511facb50d87df0431d68bb5/marlin/remote-k31-v13.webp';
+  var IMG='https://fastly.jsdelivr.net/gh/hkuang9gh/portfolio-videos@5f90dc554740848fcdca2f7b96614a61b5e1dd57/marlin/remote-k31-v14.webp';
   function run(){
     var n=Array.prototype.find.call(document.querySelectorAll('div,p,span'),function(e){return !e.children.length&&e.textContent.trim()==='Remote';});
     if(!n)return;
