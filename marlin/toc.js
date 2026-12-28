@@ -361,7 +361,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 
 /* Remote render in the Remote box */
 (function(){
-  var IMG='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@cffa61dbaf19bf15ef6851120bcb8b50cb0bf012/marlin/remote-k31-v1.webp';
+  var IMG='https://cdn.jsdelivr.net/gh/hkuang9gh/portfolio-videos@0c4b6d7f0cb24c7fe605fb0d5d3c354fddd43471/marlin/remote-k31-v2.webp';
   function run(){
     var n=Array.prototype.find.call(document.querySelectorAll('div,p,span'),function(e){return !e.children.length&&e.textContent.trim()==='Remote';});
     if(!n)return;
