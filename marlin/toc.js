@@ -366,3 +366,15 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
 
 // Cover the sub-pixel seam above "Final Designs" (the video behind showed through as a thin line).
 (function(){var st=document.createElement('style');st.textContent='html body .reel_track{box-shadow:0 -2px 0 0 #080808,inset 0 3px 0 0 #080808}';document.head.appendChild(st)})();
+
+/* System section: white page background, dark text (white slots for the screen mocks) */
+(function(){var st=document.createElement('style');var s='html body .system_section.system_section.system_section';
+st.textContent=s+'{background-color:#fff!important;box-shadow:0 2px 0 #fff!important}'
++s+' .section_eyebrow{color:rgba(0,0,0,.55)!important}'
++s+' .system_title,'+s+' .system_intro-title,'+s+' .system_card-title{color:#111!important}'
++s+' .system_intro-body,'+s+' .system_card-body{color:#555!important}'
++s+' .change_pill{background:rgba(0,0,0,.07)!important;color:#444!important}'
++s+' .change_pill.is-active{background:#111!important;color:#fff!important}'
++s+' .change_pill *{color:inherit!important}'
++s+' .system_viewer-media{background-color:#fff!important;border:1px solid #e3e3e3!important;color:#888!important}';
+document.head.appendChild(st)})();
