@@ -427,7 +427,7 @@ mpGo(function(){
   /* whitelabel before/after: title and copy in the 40/60 row, slider full width under it */
   var S='html body .whitelabel_split:has(.ba_compare)',T=S+' .whitelabel_stage';
   st.textContent+='@media (min-width:768px){'+
-  S+'.whitelabel_split.whitelabel_split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;column-gap:48px!important;row-gap:clamp(40px,2.5vw,48px)!important;align-items:start!important}'+
+  S+'.whitelabel_split.whitelabel_split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;column-gap:48px!important;row-gap:clamp(48px,3.6vw,68px)!important;align-items:first baseline!important}'+
   S+' .whitelabel_split-text{display:contents!important}'+
   S+' .whitelabel_title{grid-column:1;grid-row:1;margin:0!important}'+
   S+' .whitelabel_copy{grid-column:2;grid-row:1;margin:0!important}'+
