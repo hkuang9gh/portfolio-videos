@@ -323,7 +323,7 @@ mpGo(init);
       B+' .results_card-body{gap:16px!important}'+
       B+' .results_card-title{font-size:clamp(26px,2.14vw,41px)!important;line-height:1.1!important;letter-spacing:-.01em!important;font-weight:600!important;margin:0!important}'+
       B+' .results_card-text{font-size:clamp(15px,.93vw,17.86px)!important;line-height:1.55!important;font-weight:400!important;color:#d4d4d4!important;margin:0!important}'+
-      '@media(min-width:992px){'+B+'{min-height:0;aspect-ratio:10/9}}';
+      '@media(min-width:992px){'+B+'{min-height:0;aspect-ratio:14/9}}';
     document.head.appendChild(css);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
