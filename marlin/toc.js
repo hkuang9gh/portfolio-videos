@@ -99,7 +99,8 @@ mpGo(init);
   st.textContent=sel('.constraints_item.constraints_item, .directions_block, .callout_card, .objectives_row')
     +'{background-color:#232323!important;background-image:none!important}'
     +sel('.media_ph, .whitelabel_stage, .proposal_media, .system_viewer-media')
-    +'{background-color:#0c0c0c!important;background-image:none!important;color:#888!important}'
+    +'{background-color:#1b1e24!important;background-image:radial-gradient(ellipse at 50% 40%,#2c3037 0%,#1b1e24 60%,#15171b 100%)!important;color:#888!important}'
+    +sel('.whitelabel_stage')+'{padding:24px!important;justify-content:center!important;align-items:center!important}'
     +'@media (min-width:992px){'
     +sel('.whitelabel_body, .overview_group-title, .overview_group-text, .reel_step-text.reel_step-text, .problem_section p, .objectives_section p, .rs-b p')
     +'{font-size:clamp(15px,.9375vw,18px)!important}'
