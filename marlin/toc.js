@@ -396,13 +396,13 @@ mpGo(function(){
 
 /* confirmation screen: one more before/after item in the right column, cloned from the settings item */
 (function(){
-  var base='https://fastly.jsdelivr.net/gh/hkuang9gh/portfolio-videos@df1d8f4e5292c3565223b66431b7634d21da2f1d/marlin/';
+  var base='https://fastly.jsdelivr.net/gh/hkuang9gh/portfolio-videos@3fad967f0d9cc6688f872f16f457745cd9fe2fe4/marlin/';
   function add(stage,kind){
     var row=stage.querySelector('.whitelabel_screen-row');if(!row||row.querySelector('[data-confirm]'))return;
     var items=row.querySelectorAll('.whitelabel_item');var set=items[1];if(!set)return;
     var c=set.cloneNode(true);c.setAttribute('data-confirm','1');
     var l=c.querySelector('.whitelabel_label');if(l)l.textContent='Confirmation';
-    var im=c.querySelector('img');if(im){im.removeAttribute('srcset');im.loading='eager';im.src=base+'screen-confirm-'+kind+'.png';im.alt='Marlin+ confirmation screen, '+(kind=='original'?'before: vendor stock':'after: whitelabel')}
+    var im=c.querySelector('img');if(im){im.removeAttribute('srcset');im.loading='eager';im.src=base+'screen-confirm-'+kind+'-v2.png';im.alt='Marlin+ confirmation screen, '+(kind=='original'?'before: vendor stock':'after: whitelabel')}
     row.insertBefore(c,set);
   }
   function run(){
