@@ -406,9 +406,24 @@ mpGo(function(){
   'html body .constraints_item{border-radius:'+f+'!important;padding:clamp(14px,1.28vw,25px) clamp(18px,1.67vw,32px) clamp(18px,1.67vw,32px)!important}'+'html body .constraints_item .constraints_item-body{margin-bottom:clamp(14px,1.3vw,25px)!important}'+
   'html body .constraints_item .cs-wl,html body .constraints_item svg.cs-screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important;background-color:#111;background-clip:padding-box}'+
   'html body .constraints_item .cs-wl svg.cs-screen{border:0!important;border-radius:0!important;background:transparent}'+
-  /* whitelabel before/after: both layers share the geometry; widths trimmed so the stage height holds */
-  'html body .whitelabel_stage .whitelabel_screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important}'+
-  'html body .whitelabel_stage .whitelabel_item.is-half .whitelabel_screen{border-width:calc('+f+' * .67)!important}'+
-  '@media (min-width:768px){html body .whitelabel_stage .whitelabel_item.is-ride{width:50%!important}html body .whitelabel_stage .whitelabel_screen-row{width:70%!important}}';
+  'html body .whitelabel_stage .whitelabel_screen{border:'+f+' solid '+c+'!important;border-radius:'+f+'!important}';
+  /* whitelabel before/after: title and copy in the 40/60 row, slider full width under it */
+  var S='html body .whitelabel_split:has(.ba_compare)',T=S+' .whitelabel_stage';
+  st.textContent+='@media (min-width:768px){'+
+  S+'.whitelabel_split.whitelabel_split{grid-template-columns:minmax(0,2fr) minmax(0,3fr)!important;column-gap:48px!important;row-gap:clamp(40px,2.5vw,48px)!important;align-items:start!important}'+
+  S+' .whitelabel_split-text{display:contents!important}'+
+  S+' .whitelabel_title{grid-column:1;grid-row:1;margin:0!important}'+
+  S+' .whitelabel_copy{grid-column:2;grid-row:1;margin:0!important}'+
+  S+' .whitelabel_split-media{grid-column:1/-1;grid-row:2;min-width:0}'+
+  S+' .whitelabel_figure,'+S+' .ba_compare{width:100%!important;height:auto!important}'+
+  T+'.whitelabel_stage{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;column-gap:2.5%!important;height:auto!important;min-height:0!important;padding:clamp(56px,5vw,96px) 24px!important}'+
+  T+' .whitelabel_screen-row{display:contents!important}'+
+  T+' .whitelabel_item.whitelabel_item.whitelabel_item{width:24%!important;flex:0 0 24%!important;margin:0!important;order:3}'+
+  T+' .whitelabel_item.whitelabel_item.is-ride{width:40%!important;flex-basis:40%!important;order:2}'+
+  T+' .whitelabel_screen-row .whitelabel_item:first-child{order:1}'+
+  '}'+
+  /* the frame grows outward, so the screen inside keeps its full 320x170 shape */
+  T+' .whitelabel_screen.whitelabel_screen{box-sizing:content-box!important;width:calc(100% - 2 * var(--mf))!important;height:auto!important;border-width:var(--mf)!important;margin-left:0!important;margin-right:0!important}'+
+  T+' .whitelabel_screen>.w-embed{width:100%!important;height:100%!important;flex:1 1 auto}';
   document.head.appendChild(st);
 })();
