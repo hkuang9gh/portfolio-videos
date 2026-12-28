@@ -344,7 +344,7 @@ if(document.readyState==='complete')setTimeout(init,100);else window.addEventLis
     s+=p('M1216 432H1346M1216 705H1346','#6a6a6a',1.5,'stroke-dasharray="4 5"')+p('M1332 432V528M1332 612V705M1320 432h24M1320 705h24','#9a9a9a',2)+t(1332,567,'170 px',24)+t(1332,597,'23.8 mm',20,'#9a9a9a');
     /* diagonal and size */
     s+=p('M700 705L885 606M1024 531L1209 432','#fff',2)+t(954,576,'2.0\u2033',44)+t(954,604,'181 ppi',20,'#9a9a9a');
-    box.innerHTML='<svg viewBox="462 60 990 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Display: 2.0 inch diagonal, 320 by 170 pixels, 44.9 by 23.8 millimetres, 181 ppi" style="position:absolute;left:3%;top:3%;width:94%;height:94%;display:block">'+s+'</svg>';
+    box.innerHTML='<svg viewBox="459.5 167.75 990 800" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Display: 2.0 inch diagonal, 320 by 170 pixels, 44.9 by 23.8 millimetres, 181 ppi" style="position:absolute;left:3%;top:0;width:94%;height:100%;display:block">'+s+'</svg>';
     box.style.overflow='hidden';if(getComputedStyle(box).position==='static')box.style.position='relative';
   }
   if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300)});
