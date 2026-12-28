@@ -414,6 +414,7 @@ mpGo(function(){
   S+' .whitelabel_split-text{display:contents!important}'+
   S+' .whitelabel_title{grid-column:1;grid-row:1;margin:0!important}'+
   S+' .whitelabel_copy{grid-column:2;grid-row:1;margin:0!important}'+
+  'html body.toc-on .whitelabel_split:has(.ba_compare) .whitelabel_body.whitelabel_body,html body.toc-on .whitelabel_split:has(.ba_compare) .whitelabel_copy{max-width:none!important;width:100%!important}'+
   S+' .whitelabel_split-media{grid-column:1/-1;grid-row:2;min-width:0}'+
   S+' .whitelabel_figure,'+S+' .ba_compare{width:100%!important;height:auto!important}'+
   T+'.whitelabel_stage{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;column-gap:2.5%!important;height:auto!important;min-height:0!important;padding:clamp(56px,5vw,96px) 24px!important}'+
