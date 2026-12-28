@@ -33,7 +33,6 @@ function init(){
   window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
   window.addEventListener('resize',update);update();
 
-  var intro=document.querySelector('.change_intro-copy p');if(intro)intro.textContent='Each change, before and after.';
   window.dispatchEvent(new Event('resize'));
 }
 mpGo(init);
