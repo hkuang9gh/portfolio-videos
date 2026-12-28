@@ -406,7 +406,7 @@ mpGo(function(){
   /* constraint cards */
   'html body .constraints_item{border-radius:'+f+'!important}'+
   'html body .constraints_item .cs-wl,html body .constraints_item svg.cs-screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important;background-color:#111;background-clip:padding-box}'+
-  'html body .constraints_item .cs-wl svg.cs-screen{border:0!important;border-radius:0!important}'+
+  'html body .constraints_item .cs-wl svg.cs-screen{border:0!important;border-radius:0!important;background:transparent}'+
   /* whitelabel before/after: both layers share the geometry; widths trimmed so the stage height holds */
   'html body .whitelabel_stage .whitelabel_screen{box-sizing:border-box;border:'+f+' solid '+c+'!important;border-radius:'+f+'!important}'+
   'html body .whitelabel_stage .whitelabel_item.is-half .whitelabel_screen{border-width:calc('+f+' * .67)!important}'+
