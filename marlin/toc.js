@@ -645,3 +645,10 @@ mpGo(function(){
   st.textContent='html body .section_eyebrow,html body .section_eyebrow *,html body .objectives_label{font-family:Figtree,sans-serif!important;font-size:12px!important;font-weight:400!important;letter-spacing:.14em!important;color:rgba(255,255,255,.6)!important;text-transform:uppercase!important;line-height:1.2!important}';
   document.head.appendChild(st);
 })();
+
+/* every section after Findings uses the same #1a1a1a as Findings and Reflection (they were #080808) */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html body .objectives_section ~ .toc-sec,html body .objectives_section ~ .toc-sec.toc-sec{background-color:#1a1a1a!important}';
+  document.head.appendChild(st);
+})();
