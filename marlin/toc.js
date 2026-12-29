@@ -625,14 +625,24 @@ mpGo(function(){
       if(e.key==='ArrowLeft'){step(1);e.preventDefault()}
     });
 
+    /* before and after are two cuts of one timeline: start them together and keep them on the same frame */
+    function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    function lock(){
+      var a=vids[0],b=vids[1];if(!onscreen||!a||!b)return;
+      if(a.readyState<3||b.readyState<3){a.pause();b.pause();return}
+      if(a.paused||b.paused){b.currentTime=a.currentTime;play(a);play(b);return}
+      var d=Math.abs(a.currentTime-b.currentTime);d=Math.min(d,a.duration-d);
+      if(d>.08&&!b.seeking)b.currentTime=a.currentTime;
+    }
+    setInterval(lock,200);
     new ResizeObserver(measure).observe(stage);measure();
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(en){
         onscreen=en[0].isIntersecting;
-        vids.forEach(function(v){if(onscreen){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()});
-        if(onscreen)start();
+        if(!onscreen)vids.forEach(function(v){v.pause()});
+        if(onscreen){lock();start()}
       },{threshold:.05}).observe(stage);
-    }else{onscreen=true;vids.forEach(function(v){v.play()});start()}
+    }else{onscreen=true;lock();start()}
     window.__wlCar={get pos(){return pos},set pos(v){pos=v;target=null},render:render};
     return true;
   }
