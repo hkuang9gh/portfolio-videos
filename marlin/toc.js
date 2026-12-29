@@ -490,20 +490,20 @@ mpGo(function(){
   '.wl-car-on>.whitelabel_stage,.wl-car-on>.ba_compare-before,.wl-car-on>.w-embed{display:none!important}',
   '.wl_car-wrap{width:100%}',
   '.wl_car{'+V+'position:relative;isolation:isolate;width:100%;aspect-ratio:20/9;border-radius:clamp(14px,1.4vw,20px);overflow:hidden;background:var(--wl-after-bottom);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;cursor:grab;font-family:Figtree,sans-serif}',
-  '.wl_car.fine{cursor:none}.wl_car.drag{cursor:grabbing}.wl_car:focus-visible{box-shadow:0 0 0 2px #f2f2f2}',
+  '.wl_car.wl_car-fine{cursor:none}.wl_car.wl_car-drag{cursor:grabbing}.wl_car:focus-visible{box-shadow:0 0 0 2px #f2f2f2}',
   '.wl_car-l{position:absolute;inset:0;overflow:hidden}',
-  '.wl_car-l.b{background:linear-gradient(180deg,var(--wl-before-top) 0%,var(--wl-before-bottom) 100%);clip-path:inset(0 50% 0 0)}',
-  '.wl_car-l.a{background:linear-gradient(180deg,var(--wl-after-top) 0%,var(--wl-after-bottom) 100%);clip-path:inset(0 0 0 50%)}',
+  '.wl_car-l.wl_car-before{background:linear-gradient(180deg,var(--wl-before-top) 0%,var(--wl-before-bottom) 100%);clip-path:inset(0 50% 0 0)}',
+  '.wl_car-l.wl_car-after{background:linear-gradient(180deg,var(--wl-after-top) 0%,var(--wl-after-bottom) 100%);clip-path:inset(0 0 0 50%)}',
   '.wl_car-item{position:absolute;left:50%;top:50%;will-change:transform,opacity}',
   '.wl_car-dev{padding:var(--mf,12px);background:#2c2c2f;border-radius:calc(var(--mf,12px) - 2px);box-shadow:0 0 0 1px #404044}',
   '.wl_car-scr{position:relative;aspect-ratio:1280/680;background:#000;overflow:hidden}',
   '.wl_car-scr img,.wl_car-scr video{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;object-fit:fill;pointer-events:none;-webkit-user-drag:none}',
   '.wl_car-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;z-index:20;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}',
   '.wl_car-tag{position:absolute;top:clamp(12px,1.1vw,18px);z-index:21;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.08);color:#c9cbd0;font:600 11px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}',
-  '.wl_car-tag.l{left:clamp(12px,1.1vw,18px)}.wl_car-tag.r{right:clamp(12px,1.1vw,18px)}',
+  '.wl_car-tag.wl_car-tag-l{left:clamp(12px,1.1vw,18px)}.wl_car-tag.wl_car-tag-r{right:clamp(12px,1.1vw,18px)}',
   '.wl_car-cue{position:absolute;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}',
   '.wl_car-cue i{display:block;transform:translate(14px,14px);transform-origin:0 0;transition:transform .16s;padding:8px 14px;border-radius:99px;background:#f2f2f2;color:#16181d;font:600 12px Figtree,sans-serif;font-style:normal;white-space:nowrap}',
-  '.wl_car.in .wl_car-cue{opacity:1}.wl_car.drag .wl_car-cue i{transform:translate(14px,14px) scale(.88)}',
+  '.wl_car.wl_car-in .wl_car-cue{opacity:1}.wl_car.wl_car-drag .wl_car-cue i{transform:translate(14px,14px) scale(.88)}',
   '.wl_car-hint{margin:clamp(14px,1.3vw,20px) auto 0!important;text-align:center;color:#8b8d93;font:400 clamp(12px,.9vw,14px)/1.5 Figtree,sans-serif;max-width:none}',
   '.wl_car-hint b{font-weight:600;color:#c9cbd0}',
   '@media (hover:none){.wl_car-cue{display:none}}',
@@ -529,8 +529,8 @@ mpGo(function(){
 
     var wrap=document.createElement('div');wrap.className='wl_car-wrap';
     wrap.innerHTML='<div class="wl_car" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Before and after screens. Drag, or use the arrow keys, to move through them.">'+
-      '<div class="wl_car-l b"></div><div class="wl_car-l a"></div><div class="wl_car-line"></div>'+
-      '<span class="wl_car-tag l">Before</span><span class="wl_car-tag r">After</span>'+
+      '<div class="wl_car-l wl_car-before"></div><div class="wl_car-l wl_car-after"></div><div class="wl_car-line"></div>'+
+      '<span class="wl_car-tag wl_car-tag-l">Before</span><span class="wl_car-tag wl_car-tag-r">After</span>'+
       '<div class="wl_car-cue"><i>Drag</i></div></div>'+
       '<p class="wl_car-hint"><b>Drag</b> to move through the screens. The line stays put: left of it is before, right of it is after.</p>';
     c.appendChild(wrap);c.classList.add('wl-car-on');
@@ -586,7 +586,7 @@ mpGo(function(){
     var sx=0,sp=0,samples=[];
     stage.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
-      dragging=true;target=null;stage.classList.add('drag');sx=e.clientX;sp=pos;samples=[[performance.now(),pos]];
+      dragging=true;target=null;stage.classList.add('wl_car-drag');sx=e.clientX;sp=pos;samples=[[performance.now(),pos]];
       try{stage.setPointerCapture(e.pointerId)}catch(_){}
     });
     stage.addEventListener('pointermove',function(e){
@@ -594,7 +594,7 @@ mpGo(function(){
       pos=sp-(e.clientX-sx)/X1;samples.push([performance.now(),pos]);if(samples.length>6)samples.shift();
     });
     function release(){
-      if(!dragging)return;dragging=false;stage.classList.remove('drag');
+      if(!dragging)return;dragging=false;stage.classList.remove('wl_car-drag');
       var v=0,n=samples.length;
       if(n>1){var a=samples[0],b=samples[n-1],dt=(b[0]-a[0])/1000;if(dt>0&&performance.now()-b[0]<90)v=(b[1]-a[1])/dt}
       vel=clamp(v*.45,-.55,.55);
@@ -604,8 +604,8 @@ mpGo(function(){
     var cx=0,cy=0,tx=0,ty=0,raf=0;
     function moveCue(e){if(e.pointerType==='touch')return;var r=stage.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(pump)}
     function pump(){cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;cue.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(pump):0}
-    stage.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;stage.classList.add('in','fine');var r=stage.getBoundingClientRect();cx=tx=e.clientX-r.left;cy=ty=e.clientY-r.top});
-    stage.addEventListener('pointerleave',function(){stage.classList.remove('in','fine')});
+    stage.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;stage.classList.add('wl_car-in','wl_car-fine');var r=stage.getBoundingClientRect();cx=tx=e.clientX-r.left;cy=ty=e.clientY-r.top});
+    stage.addEventListener('pointerleave',function(){stage.classList.remove('wl_car-in','wl_car-fine')});
 
     function step(d){target=Math.round(target!==null?target:pos)+d}
     stage.addEventListener('keydown',function(e){
