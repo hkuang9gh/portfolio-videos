@@ -638,3 +638,10 @@ mpGo(function(){
   st.textContent='html body .whitelabel_split:has(.ba_compare) .whitelabel_split-media{display:none!important}';
   document.head.appendChild(st);
 })();
+
+/* eyebrows: one style everywhere (Figtree, 12px, 400, +0.14em, 60% white, uppercase). Overview/Research/Pivot were Roboto, Findings was bold white */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html body .section_eyebrow,html body .section_eyebrow *,html body .objectives_label{font-family:Figtree,sans-serif!important;font-size:12px!important;font-weight:400!important;letter-spacing:.14em!important;color:rgba(255,255,255,.6)!important;text-transform:uppercase!important;line-height:1.2!important}';
+  document.head.appendChild(st);
+})();
