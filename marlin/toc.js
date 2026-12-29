@@ -460,8 +460,13 @@ mpGo(function(){
 (function(){
   var st=document.createElement('style');
   st.textContent='@media (min-width:992px){'+
-  'html body .directions figure.has-annot .dir-key.dir-key{display:flex!important;position:static!important;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px clamp(16px,1.25vw,24px);align-self:stretch;width:100%!important;box-sizing:border-box;margin:0!important;padding:0 16px clamp(28px,2.5vw,48px);font-size:clamp(13px,.83vw,16px)}'+
+  'html body .directions figure.has-annot .dir-key.dir-key{display:flex!important;position:static!important;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:center;gap:0 1.3em;align-self:stretch;width:100%!important;box-sizing:border-box;margin:0!important;padding:0 12px clamp(28px,2.5vw,48px);font-size:clamp(9px,.9vw,15px)}'+
+  'html body .directions figure.has-annot .dir-key li{white-space:nowrap;gap:.75em}'+
+  'html body .directions figure.has-annot .dir-key b{width:2.4em;height:1.75em;border-radius:1em;font-size:.95em;flex:none}'+
   'html body .directions figure.has-annot .dir-key li{margin:0}'+
   'html body .directions figure.directions_block.has-annot.has-annot{padding-top:clamp(24px,2.5vw,48px)!important;padding-bottom:0!important}}';
   document.head.appendChild(st);
 })();
+
+/* the section above Final Designs fades to near-black as it scrolls in; its 2px #1a1a1a cover-shadow then shows as a light line, so drop it (the reel's own seam cover follows the live colour) */
+(function(){var st=document.createElement('style');st.textContent='html body.toc-on .toc-sec:has(+ .reel_track){box-shadow:none!important}';document.head.appendChild(st)})();
