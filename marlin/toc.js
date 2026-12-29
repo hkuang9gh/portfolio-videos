@@ -651,9 +651,9 @@ mpGo(function(){
   document.head.appendChild(st);
 })();
 
-/* every section uses #1a1a1a all the way down; some sections (Overview, Research, Pivot...) were flipping to #080808 while scrolling */
+/* after Final Designs the page goes back to #1a1a1a: the reel script (page-embedded) fades the background to black from the reel on and keeps it black to the end, and it out-ranked plain section rules */
 (function(){
   var st=document.createElement('style');
-  st.textContent='html body .toc-sec.toc-sec{background-color:#1a1a1a!important}';
+  st.textContent='html body .hero_section.is-marlin .reel_track ~ .toc-sec.toc-sec.toc-sec,html body .hero_section.is-marlin .reel_track ~ .toc-sec.toc-sec.toc-sec.whitelabel_section,html body .hero_section.is-marlin .reel_track ~ .toc-sec.toc-sec.toc-sec.constraints_section{background-color:#1a1a1a!important}';
   document.head.appendChild(st);
 })();
