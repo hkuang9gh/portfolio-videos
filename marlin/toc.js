@@ -651,9 +651,9 @@ mpGo(function(){
   document.head.appendChild(st);
 })();
 
-/* every section after Findings uses the same #1a1a1a as Findings and Reflection (they were #080808) */
+/* every section uses #1a1a1a all the way down; some sections (Overview, Research, Pivot...) were flipping to #080808 while scrolling */
 (function(){
   var st=document.createElement('style');
-  st.textContent='html body .objectives_section ~ .toc-sec,html body .objectives_section ~ .toc-sec.toc-sec{background-color:#1a1a1a!important}';
+  st.textContent='html body .toc-sec.toc-sec{background-color:#1a1a1a!important}';
   document.head.appendChild(st);
 })();
