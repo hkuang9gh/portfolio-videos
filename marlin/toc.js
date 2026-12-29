@@ -506,8 +506,8 @@ mpGo(function(){
   '.wl_car-cue{position:absolute;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .18s;will-change:transform}',
   '.wl_car-cue i{display:block;transform:translate(14px,14px);transform-origin:0 0;transition:transform .16s;padding:8px 14px;border-radius:99px;background:#f2f2f2;color:#16181d;font:600 12px Figtree,sans-serif;font-style:normal;white-space:nowrap}',
   '.wl_car.wl_car-in .wl_car-cue{opacity:1}.wl_car.wl_car-drag .wl_car-cue i{transform:translate(14px,14px) scale(.88)}',
-  '.wl_car-hint{margin:clamp(14px,1.3vw,20px) auto 0!important;text-align:center;color:#8b8d93;font:400 clamp(12px,.9vw,14px)/1.5 Figtree,sans-serif;max-width:none}',
-  '.wl_car-hint b{font-weight:600;color:#c9cbd0}',
+  '.wl_car-hint{position:absolute;left:clamp(12px,1.1vw,18px);bottom:clamp(12px,1.1vw,18px);z-index:21;margin:0!important;max-width:calc(100% - 2*clamp(12px,1.1vw,18px));padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.08);color:#c9cbd0;font:400 12px/1.4 Figtree,sans-serif;pointer-events:none}',
+  '.wl_car-hint b{font-weight:600;color:#f2f2f2}','@media (max-width:700px){.wl_car-hint{border-radius:14px}}',
   '@media (hover:none){.wl_car-cue{display:none}}',
   '@media (max-width:700px){.wl_car{aspect-ratio:4/3}}'
   ].join('');
@@ -534,11 +534,11 @@ mpGo(function(){
     if(!B.querySelector('[data-confirm]')||!A.querySelector('[data-confirm]'))return false;
 
     var wrap=document.createElement('div');wrap.className='wl_car-wrap';
-    wrap.innerHTML='<div class="wl_car" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Before and after screens. Drag, scroll, or use the arrow keys, to move through them.">'+
+    wrap.innerHTML='<div class="wl_car" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Before and after screens. Drag, or use the arrow keys, to move through them.">'+
       '<div class="wl_car-l wl_car-before"></div><div class="wl_car-l wl_car-after"></div><div class="wl_car-line"></div>'+
       '<span class="wl_car-tag wl_car-tag-l">Before</span><span class="wl_car-tag wl_car-tag-r">After</span>'+
-      '<div class="wl_car-cue"><i>Drag</i></div></div>'+
-      '<p class="wl_car-hint"><b>Drag</b> or scroll to move through the screens. The line stays put: left of it is before, right of it is after.</p>';
+      '<div class="wl_car-cue"><i>Drag</i></div>'+
+      '<p class="wl_car-hint"><b>Drag</b> to move through the screens. The line stays put: left of it is before, right of it is after.</p></div>';
     c.appendChild(wrap);c.classList.add('wl-car-on');
     var stage=wrap.firstChild,lb=stage.children[0],la=stage.children[1],cue=stage.querySelector('.wl_car-cue');
     var N=items.length,vids=[],els=[];
@@ -568,9 +568,9 @@ mpGo(function(){
         var d=(((i-pos+N/2)%N)+N)%N-N/2,t=Math.abs(d),sg=d<0?-1:1;
         var x=sg*(t<=1?t*X1:X1+(t-1)*(X2-X1));
         var f=clamp(1-t,0,1),s=t<=1?smin+(1-smin)*smooth(f):smin-(t-1)*.08;
-        var o=warm>0?.01:clamp((N/2-t)/.5,0,1),z=Math.round((1-clamp(t,0,2)/2)*100);
+        var o=warm>0?.01:(t>1.75?0:1),z=Math.round((1-clamp(t,0,2)/2)*100);
         var tf='translate3d(calc(-50% + '+x.toFixed(2)+'px),-50%,0) scale('+(warm>0?1:s).toFixed(4)+')';
-        var dm=(.26*clamp(t,0,1.2)).toFixed(3);
+        var dm='0';
         for(var k=0;k<2;k++){var e=els[i][k];e.el.style.transform=tf;e.el.style.opacity=o.toFixed(3);e.el.style.zIndex=z;e.el.style.visibility=(o<.01&&!warm)?'hidden':'visible';e.dim.style.opacity=dm}
       }
     }
@@ -604,12 +604,12 @@ mpGo(function(){
     function release(){if(!dragging)return;dragging=false;stage.classList.remove('wl_car-drag');mom=clamp(sv,-1.3,1.3);ramp=0}
     stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('lostpointercapture',release);
 
-    /* scrolling over the stage moves the screens by distance (about a third of a screen per notch); the page itself does not scroll */
+    /* a sideways swipe over the stage moves the screens by distance; vertical scrolling stays with the page */
     stage.addEventListener('wheel',function(e){
-      if(e.ctrlKey)return;
+      if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
       e.preventDefault();
       var u=e.deltaMode===1?32:1;
-      var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?-e.deltaX*u*.0036:e.deltaY*u*.0036;
+      var d=-e.deltaX*u*.0036;
       stm=.2;target=clamp((target!==null?target:pos)+d,pos-2,pos+2);
     },{passive:false});
 
