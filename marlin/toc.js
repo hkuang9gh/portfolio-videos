@@ -568,10 +568,10 @@ mpGo(function(){
         var d=(((i-pos+N/2)%N)+N)%N-N/2,t=Math.abs(d),sg=d<0?-1:1;
         var x=sg*(t<=1?t*X1:X1+(t-1)*(X2-X1));
         var f=clamp(1-t,0,1),s=t<=1?smin+(1-smin)*smooth(f):smin-(t-1)*.08;
-        var o=warm>0?.01:(t>1.75?0:1),z=Math.round((1-clamp(t,0,2)/2)*100);
+        var o=warm>0?.01:1,z=Math.round((1-clamp(t,0,2)/2)*100);
         var tf='translate3d(calc(-50% + '+x.toFixed(2)+'px),-50%,0) scale('+(warm>0?1:s).toFixed(4)+')';
         var dm='0';
-        for(var k=0;k<2;k++){var e=els[i][k];e.el.style.transform=tf;e.el.style.opacity=o.toFixed(3);e.el.style.zIndex=z;e.el.style.visibility=(o<.01&&!warm)?'hidden':'visible';e.dim.style.opacity=dm}
+        for(var k=0;k<2;k++){var e=els[i][k];e.el.style.transform=tf;e.el.style.opacity=o.toFixed(3);e.el.style.zIndex=z;e.el.style.visibility=(t>1.95&&!warm)?'hidden':'visible';e.dim.style.opacity=dm}
       }
     }
 
