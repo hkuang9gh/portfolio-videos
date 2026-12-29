@@ -679,6 +679,6 @@ mpGo(function(){
 /* intro problem row: both paragraphs in the right column, spaced like the Overview */
 (function(){
   var st=document.createElement('style');
-  st.textContent='html body .challenge_constraints .whitelabel_row{row-gap:1.2em!important;margin-top:clamp(56px,5vw,96px)!important;margin-bottom:0!important}@media (min-width:768px){html body .challenge_constraints .whitelabel_row p{grid-column:2!important;margin:0!important}}';
+  st.textContent='html body .challenge_constraints .whitelabel_row{row-gap:1.2em!important;margin-top:clamp(56px,5vw,96px)!important;margin-bottom:0!important}@media (min-width:768px){html body .challenge_constraints .whitelabel_row p{grid-column:2!important;margin:0!important}html body .challenge_constraints .whitelabel_row>h3{grid-column:1!important;grid-row:1/span 2!important;align-self:start!important}}html body .challenge-box .challenge-box_text{text-wrap:balance}';
   document.head.appendChild(st);
 })();
