@@ -14,7 +14,7 @@ function init(){
   secs.forEach(function(e){e.style.borderTop='0'});
   document.body.classList.add('toc-on');
   function find(sel,text){return secs.filter(function(e){return (e.matches(sel)||e.querySelector(sel))&&(!text||e.textContent.indexOf(text)>-1)})[0]}
-  var items=[['Context',find('.problem_section','Four things')],['Final designs',reel],['Research',find('.whitelabel_section','ways in')],['Pivot',find('.whitelabel_section','vendor meeting')],['Constraints',find('.constraints_section')],['Two directions',find('.whitelabel_section','Two directions')],['What I changed',find('.change_section')],['System',find('.system_section')],['Reflection',find('.problem_section','Reflection')]].filter(function(i){return i[1]});
+  var items=[['Overview',find('.whitelabel_section','Overview')],['Problem',find('.challenge_constraints','The problem')],['Key solutions',reel],['Research',find('.whitelabel_section','ways in')],['Pivot',find('.whitelabel_section','vendor meeting')],['Constraints',find('.constraints_section')],['Two directions',find('.whitelabel_section','Two directions')],['What I changed',find('.change_section')],['System',find('.system_section')],['Reflection',find('.problem_section','Reflection')]].filter(function(i){return i[1]});
   var nav=document.createElement('nav');nav.className='toc_nav';
   var links=items.map(function(i){var a=document.createElement('a');a.className='toc_link';a.href='#';a.textContent=i[0];
     a.addEventListener('click',function(ev){ev.preventDefault();window.scrollTo({top:i[1].getBoundingClientRect().top+window.scrollY,behavior:'smooth'})});nav.appendChild(a);return a});
@@ -673,5 +673,12 @@ mpGo(function(){
 (function(){
   var st=document.createElement('style');
   st.textContent='html body .hero_section.is-marlin .reel_track ~ .toc-sec.toc-sec.toc-sec,html body .hero_section.is-marlin .reel_track ~ .toc-sec.toc-sec.toc-sec.whitelabel_section,html body .hero_section.is-marlin .reel_track ~ .toc-sec.toc-sec.toc-sec.constraints_section{background-color:#1a1a1a!important}';
+  document.head.appendChild(st);
+})();
+
+/* intro problem row: both paragraphs in the right column, spaced like the Overview */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html body .challenge_constraints .whitelabel_row{row-gap:1.2em!important;margin-top:clamp(56px,5vw,96px)!important;margin-bottom:0!important}@media (min-width:768px){html body .challenge_constraints .whitelabel_row p{grid-column:2!important;margin:0!important}}';
   document.head.appendChild(st);
 })();
