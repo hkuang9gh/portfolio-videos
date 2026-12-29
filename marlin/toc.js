@@ -470,3 +470,12 @@ mpGo(function(){
 
 /* the section above Final Designs fades to near-black as it scrolls in; its 2px #1a1a1a cover-shadow then shows as a light line, so drop it (the reel's own seam cover follows the live colour) */
 (function(){var st=document.createElement('style');st.textContent='html body.toc-on .toc-sec:has(+ .reel_track){box-shadow:none!important}';document.head.appendChild(st)})();
+
+/* constraints: no cards, a thin line over each column */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='@media (min-width:992px){html body .constraints_grid.constraints_grid{column-gap:clamp(24px,3.33vw,64px)!important}}'+
+  'html body .constraints_item.constraints_item.constraints_item{background:transparent!important;border:0!important;border-top:1px solid #3a3a3d!important;border-radius:0!important;box-shadow:none!important;padding:clamp(20px,1.46vw,28px) 0 0!important}'+
+  'html body .constraints_item.constraints_item .constraints_item-body{margin-bottom:clamp(24px,1.875vw,36px)!important}';
+  document.head.appendChild(st);
+})();
