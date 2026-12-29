@@ -462,7 +462,7 @@ mpGo(function(){
   st.textContent=':root{--rim:clamp(3px,.26vw,5px);--rimpad:0px;--rimall:calc(var(--rim) + var(--rimpad))}'+
   'html body .directions .dir-annot video.dir-annot-v,html body .directions .dir-annot video{box-sizing:border-box;border:var(--rim) solid #3a3a3d;padding:var(--rimpad);background:#000;border-radius:var(--rim);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 44px rgba(0,0,0,.28)}'+
   '@media (min-width:992px){html body .directions .dir-annot video{left:calc(18.454% - var(--rimall));top:calc(16.875% - var(--rimall));width:calc(63.09% + 2 * var(--rimall))}'+
-  'html body .directions figure.has-annot .dir-key.dir-key{display:flex!important;position:static!important;flex-direction:column;align-items:flex-start;gap:10px;align-self:stretch;width:100%!important;box-sizing:border-box;margin:0!important;padding:0 16px 16px;font-size:clamp(13px,.83vw,16px)}'+
+  'html body .directions figure.has-annot .dir-key.dir-key{display:flex!important;position:static!important;flex-direction:column;align-items:flex-start;gap:10px;align-self:stretch;width:100%!important;box-sizing:border-box;margin:0 0 0 -8px!important;padding:0 0 16px;font-size:clamp(13px,.83vw,16px)}'+
   'html body .directions figure.has-annot .dir-key li{margin:0}'+
   'html body .directions figure.directions_block.has-annot.has-annot{padding-top:clamp(24px,2.5vw,48px)!important;padding-bottom:0!important}}';
   document.head.appendChild(st);
