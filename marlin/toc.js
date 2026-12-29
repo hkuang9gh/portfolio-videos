@@ -629,9 +629,13 @@ mpGo(function(){
     function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
     function lock(){
       var a=vids[0],b=vids[1];if(!onscreen||!a||!b)return;
-      if(a.readyState<3||b.readyState<3){a.pause();b.pause();return}
-      if(a.paused||b.paused){b.currentTime=a.currentTime;play(a);play(b);return}
       if(a.seeking||b.seeking)return;
+      if(a.readyState<3||b.readyState<3){a.pause();b.pause();return}
+      if(a.paused||b.paused){
+        /* seek only when actually apart, then start on a later tick, once the seek has landed */
+        if(Math.abs(a.currentTime-b.currentTime)>.02){a.pause();b.pause();b.currentTime=a.currentTime;return}
+        play(a);play(b);return;
+      }
       var d=a.currentTime-b.currentTime,n=a.duration;
       if(d>n/2)d-=n;else if(d<-n/2)d+=n;
       /* large gaps jump; small ones are closed by nudging speed, since a seek itself costs a few frames */
