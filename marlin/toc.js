@@ -374,9 +374,9 @@ mpGo(init);
   function paint(){var t=document.querySelector('.reel_track');if(!t)return;var p=t.previousElementSibling,c='';
     while(p&&(!c||c==='rgba(0, 0, 0, 0)'||c==='transparent')){c=getComputedStyle(p).backgroundColor;p=p.previousElementSibling}
     if(!c||c==='rgba(0, 0, 0, 0)')c='#1a1a1a';
-    st.textContent='html body .reel_track{box-shadow:0 -2px 0 0 '+c+',inset 0 3px 0 0 '+c+'}'}
+    var css='html body .reel_track{box-shadow:0 -2px 0 0 '+c+',inset 0 3px 0 0 '+c+'}';if(st.textContent!==css)st.textContent=css}
   var raf=0;function tick(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;paint()})}
-  paint();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);addEventListener('load',paint)})();
+  paint();addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);addEventListener('load',paint);setInterval(paint,120)})();
 
 
 /* reveal the page only once the overrides above have been applied, so nothing repaints in front of the reader */
