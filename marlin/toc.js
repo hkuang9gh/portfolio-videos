@@ -631,10 +631,14 @@ mpGo(function(){
       var a=vids[0],b=vids[1];if(!onscreen||!a||!b)return;
       if(a.readyState<3||b.readyState<3){a.pause();b.pause();return}
       if(a.paused||b.paused){b.currentTime=a.currentTime;play(a);play(b);return}
-      var d=Math.abs(a.currentTime-b.currentTime);d=Math.min(d,a.duration-d);
-      if(d>.08&&!b.seeking)b.currentTime=a.currentTime;
+      if(a.seeking||b.seeking)return;
+      var d=a.currentTime-b.currentTime,n=a.duration;
+      if(d>n/2)d-=n;else if(d<-n/2)d+=n;
+      /* large gaps jump; small ones are closed by nudging speed, since a seek itself costs a few frames */
+      if(Math.abs(d)>.3){b.currentTime=a.currentTime;return}
+      b.playbackRate=Math.abs(d)<.008?1:1+Math.max(-.25,Math.min(.25,d*3));
     }
-    setInterval(lock,200);
+    setInterval(lock,60);
     new ResizeObserver(measure).observe(stage);measure();
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(en){
