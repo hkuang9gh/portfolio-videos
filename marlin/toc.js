@@ -482,6 +482,7 @@ mpGo(function(){
 
 /* whitelabel before/after: a drifting carousel replaces the drag slider.
    The line is fixed; screens travel left to right, so each one enters as before, is cut by the line, and leaves as after.
+   Motion: transform/opacity only, critically damped springs, wheel over the stage moves it (page does not scroll).
    Sources are read from the existing slider markup, which is then hidden. */
 (function(){
   var V='--wl-before-top:#4d5158;--wl-before-bottom:#26282c;--wl-after-top:#545e6d;--wl-after-bottom:#2a3039;';
@@ -495,9 +496,10 @@ mpGo(function(){
   '.wl_car-l.wl_car-before{background:linear-gradient(180deg,var(--wl-before-top) 0%,var(--wl-before-bottom) 100%);clip-path:inset(0 50% 0 0)}',
   '.wl_car-l.wl_car-after{background:linear-gradient(180deg,var(--wl-after-top) 0%,var(--wl-after-bottom) 100%);clip-path:inset(0 0 0 50%)}',
   '.wl_car-item{position:absolute;left:50%;top:50%;will-change:transform,opacity}',
-  '.wl_car-dev{padding:var(--mf,12px);background:#2c2c2f;border-radius:calc(var(--mf,12px) - 2px);box-shadow:0 0 0 1px #404044}',
+  '.wl_car-dev{position:relative;padding:var(--mf,12px);background:#2c2c2f;border-radius:calc(var(--mf,12px) - 2px);box-shadow:0 0 0 1px #404044}',
   '.wl_car-scr{position:relative;aspect-ratio:1280/680;background:#000;overflow:hidden}',
   '.wl_car-scr img,.wl_car-scr video{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block;object-fit:fill;pointer-events:none;-webkit-user-drag:none}',
+  '.wl_car-dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;will-change:opacity}',
   '.wl_car-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;z-index:20;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 88%,transparent 100%)}',
   '.wl_car-tag{position:absolute;top:clamp(12px,1.1vw,18px);z-index:21;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.08);color:#c9cbd0;font:600 11px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}',
   '.wl_car-tag.wl_car-tag-l{left:clamp(12px,1.1vw,18px)}.wl_car-tag.wl_car-tag-r{right:clamp(12px,1.1vw,18px)}',
@@ -513,6 +515,10 @@ mpGo(function(){
 
   function img(root,kw){var e=root&&root.querySelector('img[alt*="'+kw+'"]');return e?(e.currentSrc||e.src||''):''}
   function vid(root){var e=root&&root.querySelector('video');if(!e)return '';var s=e.querySelector('source');return e.currentSrc||e.src||(s&&s.src)||''}
+  function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
+  function smooth(t){return t*t*(3-2*t)}
+  /* critically damped spring toward a target (smoothDamp): no overshoot, frame-rate independent */
+  function damp(cur,tgt,v,s,dt){var w=2/s,x=w*dt,e=1/(1+x+.48*x*x+.235*x*x*x),d=cur-tgt,tmp=(v+w*d)*dt;return[tgt+(d+tmp)*e,(v-w*tmp)*e]}
 
   function build(c){
     var A=c.querySelector(':scope > .whitelabel_stage'),B=c.querySelector('.ba_compare-before');
@@ -528,11 +534,11 @@ mpGo(function(){
     if(!B.querySelector('[data-confirm]')||!A.querySelector('[data-confirm]'))return false;
 
     var wrap=document.createElement('div');wrap.className='wl_car-wrap';
-    wrap.innerHTML='<div class="wl_car" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Before and after screens. Drag, or use the arrow keys, to move through them.">'+
+    wrap.innerHTML='<div class="wl_car" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Before and after screens. Drag, scroll, or use the arrow keys, to move through them.">'+
       '<div class="wl_car-l wl_car-before"></div><div class="wl_car-l wl_car-after"></div><div class="wl_car-line"></div>'+
       '<span class="wl_car-tag wl_car-tag-l">Before</span><span class="wl_car-tag wl_car-tag-r">After</span>'+
       '<div class="wl_car-cue"><i>Drag</i></div></div>'+
-      '<p class="wl_car-hint"><b>Drag</b> to move through the screens. The line stays put: left of it is before, right of it is after.</p>';
+      '<p class="wl_car-hint"><b>Drag</b> or scroll to move through the screens. The line stays put: left of it is before, right of it is after.</p>';
     c.appendChild(wrap);c.classList.add('wl-car-on');
     var stage=wrap.firstChild,lb=stage.children[0],la=stage.children[1],cue=stage.querySelector('.wl_car-cue');
     var N=items.length,vids=[],els=[];
@@ -540,74 +546,80 @@ mpGo(function(){
       function mk(layer,src,label){
         var d=document.createElement('div');d.className='wl_car-item';
         var inner=it.v?'<video muted loop playsinline preload="auto" aria-label="'+label+it.n+'" src="'+src+'"></video>':'<img alt="'+label+it.n+'" src="'+src+'" draggable="false" decoding="async">';
-        d.innerHTML='<div class="wl_car-dev"><div class="wl_car-scr">'+inner+'</div></div>';
+        d.innerHTML='<div class="wl_car-dev"><div class="wl_car-scr">'+inner+'</div><i class="wl_car-dim"></i></div>';
         layer.appendChild(d);
         var v=d.querySelector('video');if(v){v.muted=true;vids.push(v)}
-        return d;
+        return {el:d,dim:d.querySelector('.wl_car-dim')};
       }
       els.push([mk(lb,it.b,'Before: '),mk(la,it.a,'After: ')]);
     });
 
     var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var smin=.7,W=1200,BW=430,X1=440,X2=770;
+    var smin=.7,W=1200,BW=430,X1=440,X2=770,warm=3,pos=2;
     function measure(){
       W=stage.clientWidth;
       if(W<700){BW=Math.round(W*.6);X1=W*.52;X2=W*.95}else{BW=Math.round(W*.36);X1=W*.366;X2=W*.64}
-      els.forEach(function(p){p.forEach(function(e){e.style.width=BW+'px'})});
+      els.forEach(function(p){p.forEach(function(e){e.el.style.width=BW+'px'})});
       render();
     }
-    function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
-    function smooth(t){return t*t*(3-2*t)}
-    var pos=2;
+    /* the first frames draw every screen at full size, so growing never upscales a small bitmap */
     function render(){
       for(var i=0;i<N;i++){
         var d=(((i-pos+N/2)%N)+N)%N-N/2,t=Math.abs(d),sg=d<0?-1:1;
         var x=sg*(t<=1?t*X1:X1+(t-1)*(X2-X1));
         var f=clamp(1-t,0,1),s=t<=1?smin+(1-smin)*smooth(f):smin-(t-1)*.08;
-        var o=clamp((N/2-t)/.5,0,1),z=Math.round((1-clamp(t,0,2)/2)*100);
-        var tf='translate(calc(-50% + '+x.toFixed(2)+'px),-50%) scale('+s.toFixed(4)+')';
-        for(var k=0;k<2;k++){var e=els[i][k];e.style.transform=tf;e.style.opacity=o.toFixed(3);e.style.zIndex=z;e.style.visibility=o<.01?'hidden':'visible'}
+        var o=warm>0?.01:clamp((N/2-t)/.5,0,1),z=Math.round((1-clamp(t,0,2)/2)*100);
+        var tf='translate3d(calc(-50% + '+x.toFixed(2)+'px),-50%,0) scale('+(warm>0?1:s).toFixed(4)+')';
+        var dm=(.26*clamp(t,0,1.2)).toFixed(3);
+        for(var k=0;k<2;k++){var e=els[i][k];e.el.style.transform=tf;e.el.style.opacity=o.toFixed(3);e.el.style.zIndex=z;e.el.style.visibility=(o<.01&&!warm)?'hidden':'visible';e.dim.style.opacity=dm}
       }
     }
 
-    /* constant drift; a throw bleeds back into it */
-    var base=reduce?0:-.085,vel=base,target=null,dragging=false,last=performance.now(),running=false,onscreen=false;
+    /* constant drift; every other input is a critically damped spring, and the drift eases back in afterwards */
+    var base=reduce?0:-.12,mom=0,ramp=1,sv=0,stm=.34,target=null,dragging=false,tp=0,last=performance.now(),running=false,onscreen=false;
     function tick(now){
       if(!onscreen){running=false;return}
-      var dt=Math.min(.05,(now-last)/1000);last=now;
-      if(!dragging){
-        if(target!==null){pos+=(target-pos)*(1-Math.exp(-4.5*dt));if(Math.abs(target-pos)<.004){target=null;vel=base}}
-        else{pos+=vel*dt;vel+=(base-vel)*(1-Math.exp(-3.6*dt))}
+      var dt=Math.min(.05,(now-last)/1000),r;last=now;
+      if(dragging){r=damp(pos,tp,sv,.085,dt);pos=r[0];sv=r[1];ramp=0}
+      else if(target!==null){
+        r=damp(pos,target,sv,stm,dt);pos=r[0];sv=r[1];ramp=0;
+        if(Math.abs(target-pos)<.002&&Math.abs(sv)<.01){pos=target;target=null;mom=sv}
+      }else{
+        mom*=Math.exp(-3.4*dt);ramp=Math.min(1,ramp+dt/1.7);
+        var dr=base*smooth(ramp);pos+=(mom+dr)*dt;sv=mom+dr;
       }
+      if(warm>0)warm--;
       render();requestAnimationFrame(tick);
     }
     function start(){if(running)return;running=true;last=performance.now();requestAnimationFrame(tick)}
+    function goTo(n){stm=.34;target=n}
 
-    var sx=0,sp=0,samples=[];
+    var sx=0,sp=0,DG=1.8;
     stage.addEventListener('pointerdown',function(e){
       if(e.pointerType==='mouse'&&e.button!==0)return;
-      dragging=true;target=null;stage.classList.add('wl_car-drag');sx=e.clientX;sp=pos;samples=[[performance.now(),pos]];
+      dragging=true;target=null;stage.classList.add('wl_car-drag');sx=e.clientX;sp=pos;tp=pos;
       try{stage.setPointerCapture(e.pointerId)}catch(_){}
     });
-    stage.addEventListener('pointermove',function(e){
-      moveCue(e);if(!dragging)return;
-      pos=sp-(e.clientX-sx)/X1;samples.push([performance.now(),pos]);if(samples.length>6)samples.shift();
-    });
-    function release(){
-      if(!dragging)return;dragging=false;stage.classList.remove('wl_car-drag');
-      var v=0,n=samples.length;
-      if(n>1){var a=samples[0],b=samples[n-1],dt=(b[0]-a[0])/1000;if(dt>0&&performance.now()-b[0]<90)v=(b[1]-a[1])/dt}
-      vel=clamp(v*.45,-.55,.55);
-    }
+    stage.addEventListener('pointermove',function(e){moveCue(e);if(!dragging)return;tp=sp-DG*(e.clientX-sx)/X1});
+    function release(){if(!dragging)return;dragging=false;stage.classList.remove('wl_car-drag');mom=clamp(sv,-1.3,1.3);ramp=0}
     stage.addEventListener('pointerup',release);stage.addEventListener('pointercancel',release);stage.addEventListener('lostpointercapture',release);
 
-    var cx=0,cy=0,tx=0,ty=0,raf=0;
-    function moveCue(e){if(e.pointerType==='touch')return;var r=stage.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(pump)}
-    function pump(){cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;cue.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(pump):0}
+    /* scrolling over the stage moves the screens by distance (about a third of a screen per notch); the page itself does not scroll */
+    stage.addEventListener('wheel',function(e){
+      if(e.ctrlKey)return;
+      e.preventDefault();
+      var u=e.deltaMode===1?32:1;
+      var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?-e.deltaX*u*.0036:e.deltaY*u*.0036;
+      stm=.2;target=clamp((target!==null?target:pos)+d,pos-2,pos+2);
+    },{passive:false});
+
+    var cx=0,cy=0,tx=0,ty=0,raf=0,cl=0;
+    function moveCue(e){if(e.pointerType==='touch')return;var r=stage.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!raf){cl=performance.now();raf=requestAnimationFrame(pump)}}
+    function pump(now){var dt=Math.min(.05,(now-cl)/1000);cl=now;var k=1-Math.exp(-22*dt);cx+=(tx-cx)*k;cy+=(ty-cy)*k;cue.style.transform='translate('+cx.toFixed(1)+'px,'+cy.toFixed(1)+'px)';raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(pump):0}
     stage.addEventListener('pointerenter',function(e){if(e.pointerType==='touch')return;stage.classList.add('wl_car-in','wl_car-fine');var r=stage.getBoundingClientRect();cx=tx=e.clientX-r.left;cy=ty=e.clientY-r.top});
     stage.addEventListener('pointerleave',function(){stage.classList.remove('wl_car-in','wl_car-fine')});
 
-    function step(d){target=Math.round(target!==null?target:pos)+d}
+    function step(d){goTo(Math.round(target!==null?target:pos)+d)}
     stage.addEventListener('keydown',function(e){
       if(e.key==='ArrowRight'){step(-1);e.preventDefault()}
       if(e.key==='ArrowLeft'){step(1);e.preventDefault()}
@@ -630,13 +642,6 @@ mpGo(function(){
     var tries=0,iv=setInterval(function(){tries++;if(build(c)||tries>40)clearInterval(iv)},200);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-})();
-
-/* whitelabel before/after box removed: the title and copy stay, the slate carousel/slider is hidden */
-(function(){
-  var st=document.createElement('style');
-  st.textContent='html body .whitelabel_split:has(.ba_compare) .whitelabel_split-media{display:none!important}';
-  document.head.appendChild(st);
 })();
 
 /* eyebrows: one style everywhere (Figtree, 12px, 400, +0.14em, 60% white, uppercase). Overview/Research/Pivot were Roboto, Findings was bold white */
