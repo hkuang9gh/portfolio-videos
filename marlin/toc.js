@@ -363,7 +363,7 @@ mpGo(init);
     var box=n.closest('.overview-grid_item')||n.parentElement;
     if(getComputedStyle(box).position==='static')box.style.position='relative';
     box.style.overflow='hidden';
-    box.innerHTML='<img src="'+IMG+'" alt="Handlebar remote with plus, power and minus buttons" style="position:absolute;left:8%;top:7%;width:84%;height:86%;max-width:none;object-fit:contain">';
+    box.innerHTML='<img src="'+IMG+'" alt="Handlebar remote with plus, power and minus buttons" style="position:absolute;left:8%;top:15%;width:84%;height:70%;max-width:none;object-fit:contain">';
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
