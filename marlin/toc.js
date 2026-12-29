@@ -631,3 +631,10 @@ mpGo(function(){
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
+
+/* whitelabel before/after box removed: the title and copy stay, the slate carousel/slider is hidden */
+(function(){
+  var st=document.createElement('style');
+  st.textContent='html body .whitelabel_split:has(.ba_compare) .whitelabel_split-media{display:none!important}';
+  document.head.appendChild(st);
+})();
